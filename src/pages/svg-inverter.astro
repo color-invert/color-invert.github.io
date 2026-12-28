@@ -1,0 +1,11 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import SvgWorkbench from '../components/SvgWorkbench.astro';
+import { EXTRA_TOOLS } from '../i18n/extra-tools';
+
+const locale = 'en';
+---
+
+<ToolPageShell locale={locale} route="svg-inverter" copy={EXTRA_TOOLS[locale].svg}>
+  <SvgWorkbench locale={locale} />
+</ToolPageShell>

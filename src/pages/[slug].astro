@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageWorkbench from '../components/ImageWorkbench.astro';
+import FaqSection from '../components/FaqSection.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import { FORMAT_PAGES, type FormatPageSpec } from '../data/format-pages';
+import { SITE_URL, absoluteUrl } from '../i18n/locales';
+
+export function getStaticPaths() {
+  return FORMAT_PAGES.map((spec) => ({
+    params: { slug: spec.slug },
+    props: { spec },
+  }));
+}
+
+interface Props {
+  spec: FormatPageSpec;
+}
+
+const { spec } = Astro.props;
+const otherFormats = FORMAT_PAGES.filter((f) => f.slug !== spec.slug);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: spec.h1,
+  url: absoluteUrl(`/${spec.slug}/`),
+  image: `${SITE_URL}/og-cover.jpg`,
+  description: spec.metaDescription,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  softwareVersion: '1.0',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+---
+
+<BaseLayout
+  locale="en"
+  route={spec.slug}
+  multilingual={false}
+  title={spec.metaTitle}
+  description={spec.metaDescription}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: spec.navLabel },
+  ]}
+  jsonLd={schema}
+>
+  <div class="container">
+    <header class="tool-hero">
+      <h1>{spec.h1}</h1>
+      <p>{spec.subtitle}</p>
+    </header>
+
+    <ImageWorkbench
+      locale="en"
+      defaultMode={spec.defaultMode}
+      defaultExport={spec.defaultExport}
+      defaultSample={spec.defaultSample}
+      preserveAlphaDefault={spec.preserveAlphaDefault}
+    />
+  </div>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>{spec.introHeading}</h2>
+      <div class="prose">
+        {spec.introParagraphs.map((para) => <p>{para}</p>)}
+      </div>
+
+      <h3>{spec.comparisonHeading}</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Specification</th>
+              <th>Practical Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            {spec.comparisonRows.map((row) => (
+              <tr>
+                <td><strong>{row.label}</strong></td>
+                <td><code>{row.value}</code></td>
+                <td>{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>Step-by-step workflow</h2>
+      <div class="steps-grid">
+        {spec.steps.map((step, i) => (
+          <div class="step-item">
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>Other format & workflow presets</h2>
+      <div class="related-grid">
+        {otherFormats.map((fp) => (
+          <a class="related-link" href={`/${fp.slug}/`}>
+            <span class="related-link-title">{fp.navLabel}</span>
+            <span class="related-link-desc">{fp.subtitle}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RelatedTools locale="en" />
+
+  <FaqSection title="Frequently asked questions" items={spec.faqs} />
+</BaseLayout>

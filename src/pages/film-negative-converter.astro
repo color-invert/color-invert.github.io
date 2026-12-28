@@ -1,0 +1,18 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import ImageWorkbench from '../components/ImageWorkbench.astro';
+import { getTranslations } from '../i18n';
+
+const locale = 'en';
+const t = getTranslations(locale);
+---
+
+<ToolPageShell locale={locale} route="film-negative-converter" copy={t.pages.film}>
+  <ImageWorkbench
+    locale={locale}
+    defaultMode="film-c41"
+    defaultSample="film"
+    defaultExport="image/png"
+    showFilmControls={true}
+  />
+</ToolPageShell>

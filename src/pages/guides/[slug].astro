@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+import { GUIDES, type GuideArticle } from '../../data/guides';
+import { SITE_URL, absoluteUrl } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: GuideArticle;
+}
+
+const { guide } = Astro.props;
+const otherGuides = GUIDES.filter((g) => g.slug !== guide.slug);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: guide.h1,
+  description: guide.metaDescription,
+  image: `${SITE_URL}/og-cover.jpg`,
+  url: absoluteUrl(`/guides/${guide.slug}/`),
+  datePublished: guide.datePublished,
+  dateModified: guide.dateModified,
+  inLanguage: 'en',
+  author: {
+    '@type': 'Organization',
+    name: 'Color Invert',
+    url: SITE_URL,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Color Invert',
+    url: SITE_URL,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/favicon.svg`,
+    },
+  },
+};
+---
+
+<BaseLayout
+  locale="en"
+  route={`guides/${guide.slug}`}
+  multilingual={false}
+  title={guide.metaTitle}
+  description={guide.metaDescription}
+  ogType="article"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Guides', href: '/guides/' },
+    { label: guide.h1 },
+  ]}
+  jsonLd={articleSchema}
+>
+  <article>
+    <div class="container">
+      <header class="tool-hero">
+        <h1>{guide.h1}</h1>
+        <p>{guide.summary}</p>
+        <p style="margin-top:10px; font-size:0.84rem; color:var(--ink-muted); font-family:var(--font-mono);">
+          Published {guide.datePublished} · Updated {guide.dateModified} · {guide.readingTime}
+        </p>
+      </header>
+    </div>
+
+    <section class="content-section">
+      <div class="container prose">
+        {guide.sections.map((sec) => (
+          <section style="margin-bottom:32px;">
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+
+            {sec.codeBlock && (
+              <pre style="padding:14px 16px; background:var(--bg-well); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); overflow-x:auto; font-family:var(--font-mono); font-size:0.88rem; color:var(--ink-primary);"><code>{sec.codeBlock}</code></pre>
+            )}
+
+            {sec.table && (
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      {sec.table.headers.map((h) => <th>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sec.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell) => <td>{cell}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        ))}
+
+        <p style="margin-top:24px;">
+          <a class="btn btn-primary" href={guide.relatedToolPath}>{guide.relatedToolLabel}</a>
+        </p>
+      </div>
+    </section>
+  </article>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>More technical guides</h2>
+      <div class="related-grid">
+        {otherGuides.map((g) => (
+          <a class="related-link" href={`/guides/${g.slug}/`}>
+            <span class="related-link-title">{g.h1}</span>
+            <span class="related-link-desc">{g.summary}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RelatedTools locale="en" />
+</BaseLayout>

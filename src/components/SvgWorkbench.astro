@@ -1,0 +1,580 @@
+---
+import { getTranslations, type LocaleCode } from '../i18n';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const u = getTranslations(locale).ui;
+
+const L: Record<
+  LocaleCode,
+  {
+    uploadTitle: string;
+    uploadHint: string;
+    bgLabel: string;
+    modeOklch: string;
+    modeRgb: string;
+    modeWhite: string;
+    modeCustom: string;
+    tintLabel: string;
+    detectedColors: string;
+    downloadSvg: string;
+    copySvg: string;
+    copyDataUri: string;
+    pasteCode: string;
+    sampleLogo: string;
+    sampleBadge: string;
+    sampleChart: string;
+  }
+> = {
+  en: {
+    uploadTitle: 'Drop an .svg file or click to browse',
+    uploadHint: '100% lossless vector XML inversion — zero rasterization',
+    bgLabel: 'Backdrop:',
+    modeOklch: 'OKLCH Dark Mode',
+    modeRgb: 'RGB Vector Flip',
+    modeWhite: 'Pure Whiteout',
+    modeCustom: 'Custom Ink Tint',
+    tintLabel: 'Target vector ink',
+    detectedColors: 'Detected vector colors (click any swatch to override):',
+    downloadSvg: 'Download inverted .SVG',
+    copySvg: 'Copy SVG code',
+    copyDataUri: 'Copy CSS Data URI',
+    pasteCode: 'Raw SVG markup (editable)',
+    sampleLogo: 'Brand Mark',
+    sampleBadge: 'UI Icon Set',
+    sampleChart: 'Vector Diagram',
+  },
+  ru: {
+    uploadTitle: 'Перетащите .svg файл или выберите с диска',
+    uploadHint: '100% векторная инверсия XML без растеризации',
+    bgLabel: 'Фон превью:',
+    modeOklch: 'OKLCH тёмная тема',
+    modeRgb: 'Полный RGB-вектор',
+    modeWhite: 'В белый силуэт',
+    modeCustom: 'Свой цвет заливки',
+    tintLabel: 'Цвет заливки вектора',
+    detectedColors: 'Найденные цвета в SVG (можно заменить точечно):',
+    downloadSvg: 'Скачать векторный .SVG',
+    copySvg: 'Копировать SVG-код',
+    copyDataUri: 'Копировать Data URI',
+    pasteCode: 'Исходный код SVG (можно вставить свой)',
+    sampleLogo: 'Логотип',
+    sampleBadge: 'Набор иконок',
+    sampleChart: 'Векторная схема',
+  },
+  es: {
+    uploadTitle: 'Arrastra un archivo .svg o haz clic',
+    uploadHint: 'Inversión vectorial XML 100 % sin pérdidas',
+    bgLabel: 'Fondo:',
+    modeOklch: 'Modo oscuro OKLCH',
+    modeRgb: 'Inversión RGB',
+    modeWhite: 'Blanco puro',
+    modeCustom: 'Tinta personalizada',
+    tintLabel: 'Color del vector',
+    detectedColors: 'Colores detectados en el SVG (edita cualquiera):',
+    downloadSvg: 'Descargar .SVG invertido',
+    copySvg: 'Copiar código SVG',
+    copyDataUri: 'Copiar Data URI',
+    pasteCode: 'Código SVG (editable)',
+    sampleLogo: 'Logotipo',
+    sampleBadge: 'Iconos UI',
+    sampleChart: 'Diagrama',
+  },
+  fr: {
+    uploadTitle: 'Déposez un fichier .svg ou cliquez',
+    uploadHint: 'Inversion vectorielle XML sans perte',
+    bgLabel: 'Fond :',
+    modeOklch: 'Mode sombre OKLCH',
+    modeRgb: 'Inversion RVB',
+    modeWhite: 'Blanc pur',
+    modeCustom: 'Teinte perso',
+    tintLabel: 'Couleur cible',
+    detectedColors: 'Couleurs vectorielles détectées :',
+    downloadSvg: 'Télécharger le .SVG',
+    copySvg: 'Copier le code SVG',
+    copyDataUri: 'Copier Data URI',
+    pasteCode: 'Code SVG (modifiable)',
+    sampleLogo: 'Logo',
+    sampleBadge: 'Icônes UI',
+    sampleChart: 'Schéma',
+  },
+  de: {
+    uploadTitle: '.svg-Datei ablegen oder auswählen',
+    uploadHint: 'Verlustfreie XML-Vektor-Invertierung ohne Rasterung',
+    bgLabel: 'Hintergrund:',
+    modeOklch: 'OKLCH Dark Mode',
+    modeRgb: 'RGB-Vektor',
+    modeWhite: 'Reinweiß',
+    modeCustom: 'Eigene Farbe',
+    tintLabel: 'Zielfarbe',
+    detectedColors: 'Erkannte SVG-Farben (zum Anpassen klicken):',
+    downloadSvg: 'Invertierte .SVG laden',
+    copySvg: 'SVG-Code kopieren',
+    copyDataUri: 'CSS Data URI kopieren',
+    pasteCode: 'SVG-Quelltext (bearbeitbar)',
+    sampleLogo: 'Logo',
+    sampleBadge: 'UI-Icons',
+    sampleChart: 'Diagramm',
+  },
+  pt: {
+    uploadTitle: 'Arraste um arquivo .svg ou clique',
+    uploadHint: 'Inversão vetorial XML sem perda de nitidez',
+    bgLabel: 'Fundo:',
+    modeOklch: 'Modo escuro OKLCH',
+    modeRgb: 'Inversão RGB',
+    modeWhite: 'Branco puro',
+    modeCustom: 'Cor personalizada',
+    tintLabel: 'Cor do vetor',
+    detectedColors: 'Cores detectadas no SVG:',
+    downloadSvg: 'Baixar .SVG invertido',
+    copySvg: 'Copiar código SVG',
+    copyDataUri: 'Copiar Data URI',
+    pasteCode: 'Código SVG (editável)',
+    sampleLogo: 'Logotipo',
+    sampleBadge: 'Ícones UI',
+    sampleChart: 'Diagrama',
+  },
+  ja: {
+    uploadTitle: '.svg ファイルをドロップまたは選択',
+    uploadHint: 'ラスタライズなしの完全ベクターXML反転',
+    bgLabel: '背景:',
+    modeOklch: 'OKLCHダークモード',
+    modeRgb: 'RGBベクター反転',
+    modeWhite: '純白モノクロ化',
+    modeCustom: 'カスタム単色',
+    tintLabel: 'ベクター色',
+    detectedColors: '検出されたSVGカラー（個別上書き可能）:',
+    downloadSvg: '反転 .SVG を保存',
+    copySvg: 'SVGコードをコピー',
+    copyDataUri: 'CSS Data URIコピー',
+    pasteCode: 'SVGマークアップ（編集可）',
+    sampleLogo: 'ロゴ',
+    sampleBadge: 'UIアイコン',
+    sampleChart: '図解',
+  },
+  ko: {
+    uploadTitle: '.svg 파일을 드롭하거나 선택하세요',
+    uploadHint: '래스터화 없는 100% 무손실 벡터 XML 반전',
+    bgLabel: '배경:',
+    modeOklch: 'OKLCH 다크 모드',
+    modeRgb: 'RGB 벡터 반전',
+    modeWhite: '순백색 변환',
+    modeCustom: '사용자 지정 색',
+    tintLabel: '벡터 색상',
+    detectedColors: '감지된 SVG 색상 (클릭하여 개별 변경):',
+    downloadSvg: '반전 .SVG 다운로드',
+    copySvg: 'SVG 코드 복사',
+    copyDataUri: 'CSS Data URI 복사',
+    pasteCode: 'SVG 원본 코드 (편집 가능)',
+    sampleLogo: '로고',
+    sampleBadge: 'UI 아이콘',
+    sampleChart: '다이어그램',
+  },
+  zh: {
+    uploadTitle: '拖放 .svg 文件或点击选择',
+    uploadHint: '100% 无损矢量 XML 反色，绝不栅格化失真',
+    bgLabel: '预览背景：',
+    modeOklch: 'OKLCH 暗黑模式',
+    modeRgb: 'RGB 矢量反色',
+    modeWhite: '纯白剪影',
+    modeCustom: '自定义单色',
+    tintLabel: '目标矢量色',
+    detectedColors: '检测到的矢量颜色（点击可单独替换）：',
+    downloadSvg: '下载反色 .SVG',
+    copySvg: '复制 SVG 代码',
+    copyDataUri: '复制 CSS Data URI',
+    pasteCode: 'SVG 源码（可直接粘贴编辑）',
+    sampleLogo: '品牌标志',
+    sampleBadge: 'UI 图标组',
+    sampleChart: '矢量图表',
+  },
+  it: {
+    uploadTitle: 'Trascina un file .svg o clicca',
+    uploadHint: 'Inversione vettoriale XML 100% senza perdite',
+    bgLabel: 'Sfondo:',
+    modeOklch: 'Dark Mode OKLCH',
+    modeRgb: 'Inversione RGB',
+    modeWhite: 'Bianco puro',
+    modeCustom: 'Tinta personalizzata',
+    tintLabel: 'Colore vettore',
+    detectedColors: 'Colori rilevati nell’SVG:',
+    downloadSvg: 'Scarica .SVG invertito',
+    copySvg: 'Copia codice SVG',
+    copyDataUri: 'Copia Data URI',
+    pasteCode: 'Codice SVG (modificabile)',
+    sampleLogo: 'Logo',
+    sampleBadge: 'Icone UI',
+    sampleChart: 'Schema',
+  },
+};
+
+const s = L[locale] ?? L.en;
+---
+
+<section
+  class="workbench"
+  data-svg-workbench
+  data-copied-label={u.copiedLabel}
+>
+  <div class="stage-panel">
+    <div class="stage-toolbar">
+      <div class="sample-bar">
+        <span class="sample-bar-label">{s.bgLabel}</span>
+        <button type="button" class="chip-btn" data-svg-bg="dark" aria-pressed="true">● #0D1016</button>
+        <button type="button" class="chip-btn" data-svg-bg="light" aria-pressed="false">○ #FFFFFF</button>
+        <button type="button" class="chip-btn" data-svg-bg="checker" aria-pressed="false">▦ Alpha</button>
+      </div>
+      <div class="sample-bar">
+        <button type="button" class="chip-btn" data-svg-sample="logo" aria-pressed="true">{s.sampleLogo}</button>
+        <button type="button" class="chip-btn" data-svg-sample="icons" aria-pressed="false">{s.sampleBadge}</button>
+        <button type="button" class="chip-btn" data-svg-sample="diagram" aria-pressed="false">{s.sampleChart}</button>
+      </div>
+    </div>
+
+    <div
+      class="stage-viewport"
+      data-svg-viewport
+      style="background:#0D1016; background-image:none; min-height:360px; flex-direction:column; gap:16px;"
+    >
+      <div
+        data-svg-preview
+        style="width:100%; max-width:560px; min-height:240px; display:flex; align-items:center; justify-content:center; padding:16px;"
+      ></div>
+    </div>
+
+    <div class="palette-strip-bar">
+      <span class="palette-strip-title">{s.detectedColors}</span>
+      <div class="palette-pairs" data-svg-swatches></div>
+    </div>
+
+    <div style="padding:14px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface);">
+      <label class="control-header" for="svg-raw-input" style="margin-bottom:6px;">
+        <span>{s.pasteCode}</span>
+        <span class="control-val" data-svg-stats>—</span>
+      </label>
+      <textarea id="svg-raw-input" class="code-textarea" data-svg-input spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <aside class="inspector-panel">
+    <label class="upload-zone" data-svg-drop>
+      <input type="file" accept=".svg,image/svg+xml" class="sr-only" data-svg-file />
+      <span class="upload-zone-title">{s.uploadTitle}</span>
+      <span class="upload-zone-hint">{s.uploadHint}</span>
+    </label>
+
+    <div class="control-group">
+      <div class="control-header"><span>{u.modeLabel}</span></div>
+      <div class="mode-grid">
+        <button type="button" class="mode-btn" data-svg-mode="oklch" aria-pressed="true">{s.modeOklch}</button>
+        <button type="button" class="mode-btn" data-svg-mode="rgb" aria-pressed="false">{s.modeRgb}</button>
+        <button type="button" class="mode-btn" data-svg-mode="white" aria-pressed="false">{s.modeWhite}</button>
+        <button type="button" class="mode-btn" data-svg-mode="tint" aria-pressed="false">{s.modeCustom}</button>
+      </div>
+    </div>
+
+    <div class="control-group" data-svg-tint-wrap hidden>
+      <label class="control-header" for="svg-tint-picker"><span>{s.tintLabel}</span></label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input id="svg-tint-picker" type="color" class="color-picker-native" value="#F8FAFC" data-svg-tint />
+        <span class="control-val" data-svg-tint-hex>#F8FAFC</span>
+      </div>
+    </div>
+
+    <div class="action-stack">
+      <button type="button" class="btn btn-primary" data-svg-download>{s.downloadSvg}</button>
+      <button type="button" class="btn btn-secondary" data-svg-copy>{s.copySvg}</button>
+      <button type="button" class="btn btn-secondary" data-svg-datauri>{s.copyDataUri}</button>
+    </div>
+  </aside>
+</section>
+
+<script>
+  import {
+    invertOklchLightness,
+    invertRgbMath,
+    parseColor,
+    rgbToHex,
+  } from '../lib/color-math';
+
+  const NAMED_COLORS: Record<string, string> = {
+    black: '#000000',
+    white: '#FFFFFF',
+    red: '#FF0000',
+    blue: '#0000FF',
+    green: '#008000',
+    gray: '#808080',
+    grey: '#808080',
+    navy: '#000080',
+    orange: '#FFA500',
+    purple: '#800080',
+    teal: '#008080',
+    yellow: '#FFFF00',
+  };
+
+  const SAMPLES: Record<string, string> = {
+    logo: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <rect x="10" y="16" width="88" height="88" rx="22" fill="#14171F"/>
+  <circle cx="54" cy="60" r="28" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M54 32 A28 28 0 0 1 54 88 Z" fill="#FFFFFF"/>
+  <path d="M54 44 A16 16 0 0 0 54 76 Z" fill="#1E40FF"/>
+  <text x="118" y="64" fill="#14171F" font-family="system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="-1">OPTICAL LAB</text>
+  <text x="120" y="92" fill="#525B6C" font-family="system-ui, sans-serif" font-size="14" font-weight="600">VECTOR DARK-MODE MARK</text>
+</svg>`,
+    icons: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <g stroke="#14171F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="24" width="72" height="72" rx="16" fill="#EFF1F5"/>
+    <path d="M44 60 L54 70 L72 48" stroke="#16A34A"/>
+    <rect x="144" y="24" width="72" height="72" rx="16" fill="#EEF2FF"/>
+    <circle cx="180" cy="60" r="16" stroke="#1E40FF"/>
+    <path d="M180 44 V76 M164 60 H196" stroke="#1E40FF"/>
+    <rect x="268" y="24" width="72" height="72" rx="16" fill="#FEF2F2"/>
+    <path d="M304 44 V64 M304 74 V76" stroke="#DC2626"/>
+  </g>
+</svg>`,
+    diagram: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150" fill="none">
+  <rect x="8" y="8" width="364" height="134" rx="12" fill="#FFFFFF" stroke="#C6CEDD" stroke-width="2"/>
+  <rect x="28" y="48" width="90" height="54" rx="8" fill="#EEF2FF" stroke="#1E40FF" stroke-width="2"/>
+  <text x="45" y="80" fill="#14171F" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Input</text>
+  <path d="M118 75 H156" stroke="#14171F" stroke-width="2.5"/>
+  <rect x="156" y="48" width="90" height="54" rx="8" fill="#14171F"/>
+  <text x="174" y="80" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">OKLCH</text>
+  <path d="M246 75 H282" stroke="#14171F" stroke-width="2.5"/>
+  <rect x="282" y="48" width="70" height="54" rx="8" fill="#E8F7EE" stroke="#0F7A3E" stroke-width="2"/>
+  <text x="297" y="80" fill="#0F7A3E" font-family="system-ui, sans-serif" font-size="14" font-weight="700">SVG</text>
+</svg>`,
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-svg-workbench]').forEach((root) => {
+    const preview = root.querySelector<HTMLElement>('[data-svg-preview]')!;
+    const viewport = root.querySelector<HTMLElement>('[data-svg-viewport]')!;
+    const swatchesEl = root.querySelector<HTMLElement>('[data-svg-swatches]')!;
+    const rawInput = root.querySelector<HTMLTextAreaElement>('[data-svg-input]')!;
+    const statsEl = root.querySelector<HTMLElement>('[data-svg-stats]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-svg-file]')!;
+    const dropZone = root.querySelector<HTMLElement>('[data-svg-drop]')!;
+    const tintWrap = root.querySelector<HTMLElement>('[data-svg-tint-wrap]')!;
+    const tintPicker = root.querySelector<HTMLInputElement>('[data-svg-tint]')!;
+    const tintHex = root.querySelector<HTMLElement>('[data-svg-tint-hex]')!;
+    const dlBtn = root.querySelector<HTMLButtonElement>('[data-svg-download]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-svg-copy]')!;
+    const dataUriBtn = root.querySelector<HTMLButtonElement>('[data-svg-datauri]')!;
+    const copiedLabel = root.dataset.copiedLabel || 'Copied';
+
+    let sourceSvg = SAMPLES.logo;
+    let outputSvg = '';
+    let mode: 'oklch' | 'rgb' | 'white' | 'tint' = 'oklch';
+    let customTint = '#F8FAFC';
+    let fileName = 'vector-inverted.svg';
+    const overrides = new Map<string, string>();
+
+    function normalizeColorToken(token: string): string | null {
+      const clean = token.trim().toLowerCase();
+      if (clean === 'none' || clean === 'transparent' || clean === 'currentcolor' || clean.startsWith('url(')) {
+        return null;
+      }
+      const mapped = NAMED_COLORS[clean] || token.trim();
+      const rgb = parseColor(mapped);
+      return rgb ? rgbToHex(rgb) : null;
+    }
+
+    function transformHex(origHex: string): string {
+      if (overrides.has(origHex)) return overrides.get(origHex)!;
+      if (mode === 'white') return '#FFFFFF';
+      if (mode === 'tint') return customTint.toUpperCase();
+      const rgb = parseColor(origHex);
+      if (!rgb) return origHex;
+      return rgbToHex(mode === 'rgb' ? invertRgbMath(rgb) : invertOklchLightness(rgb));
+    }
+
+    function processSvg() {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(sourceSvg, 'image/svg+xml');
+      const svgEl = doc.querySelector('svg');
+      if (!svgEl || doc.querySelector('parsererror')) {
+        preview.textContent = 'Invalid SVG markup';
+        return;
+      }
+
+      // Sanitize script tags for safe inline preview
+      svgEl.querySelectorAll('script').forEach((s) => s.remove());
+
+      const colorMap = new Map<string, string>();
+      const ATTRS = ['fill', 'stroke', 'stop-color', 'color'];
+
+      const walk = (el: Element) => {
+        for (const attr of ATTRS) {
+          const val = el.getAttribute(attr);
+          if (!val) continue;
+          const origHex = normalizeColorToken(val);
+          if (origHex) {
+            const nextHex = transformHex(origHex);
+            colorMap.set(origHex, nextHex);
+            el.setAttribute(attr, nextHex);
+          }
+        }
+        const styleAttr = el.getAttribute('style');
+        if (styleAttr) {
+          const nextStyle = styleAttr.replace(
+            /(fill|stroke|stop-color|color)\s*:\s*([^;]+)/gi,
+            (match, prop, val) => {
+              const origHex = normalizeColorToken(val);
+              if (!origHex) return match;
+              const nextHex = transformHex(origHex);
+              colorMap.set(origHex, nextHex);
+              return `${prop}: ${nextHex}`;
+            }
+          );
+          el.setAttribute('style', nextStyle);
+        }
+        for (const child of Array.from(el.children)) walk(child);
+      };
+
+      walk(svgEl);
+
+      // Ensure crisp scaling in preview
+      svgEl.style.maxWidth = '100%';
+      svgEl.style.maxHeight = '300px';
+      svgEl.style.width = 'auto';
+      svgEl.style.height = 'auto';
+
+      const serializer = new XMLSerializer();
+      outputSvg = serializer.serializeToString(svgEl);
+      preview.innerHTML = outputSvg;
+      statsEl.textContent = `${colorMap.size} colors · ${(outputSvg.length / 1024).toFixed(1)} KB`;
+
+      // Render interactive swatch override chips
+      swatchesEl.innerHTML = '';
+      for (const [origHex, nextHex] of colorMap.entries()) {
+        const wrap = document.createElement('label');
+        wrap.className = 'palette-pair-btn';
+        wrap.title = `${origHex} → ${nextHex}`;
+        const picker = document.createElement('input');
+        picker.type = 'color';
+        picker.value = nextHex;
+        picker.className = 'sr-only';
+        picker.addEventListener('input', () => {
+          overrides.set(origHex, picker.value.toUpperCase());
+          processSvg();
+        });
+        wrap.innerHTML = `<span class="palette-dual-dot"><span style="background:${origHex}"></span><span style="background:${nextHex}"></span></span><span>${nextHex}</span>`;
+        wrap.appendChild(picker);
+        swatchesEl.appendChild(wrap);
+      }
+    }
+
+    function loadSource(markup: string, name = 'vector-inverted.svg') {
+      sourceSvg = markup;
+      fileName = name;
+      overrides.clear();
+      rawInput.value = markup;
+      processSvg();
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-svg-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.svgMode as typeof mode;
+        overrides.clear();
+        tintWrap.hidden = mode !== 'tint';
+        root.querySelectorAll<HTMLButtonElement>('[data-svg-mode]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        processSvg();
+      });
+    });
+
+    tintPicker.addEventListener('input', () => {
+      customTint = tintPicker.value.toUpperCase();
+      tintHex.textContent = customTint;
+      overrides.clear();
+      processSvg();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-svg-bg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bg = btn.dataset.svgBg;
+        root.querySelectorAll<HTMLButtonElement>('[data-svg-bg]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        if (bg === 'dark') {
+          viewport.style.background = '#0D1016';
+          viewport.style.backgroundImage = 'none';
+        } else if (bg === 'light') {
+          viewport.style.background = '#FFFFFF';
+          viewport.style.backgroundImage = 'none';
+        } else {
+          viewport.style.background = '';
+          viewport.style.backgroundImage = '';
+        }
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-svg-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.svgSample || 'logo';
+        root.querySelectorAll<HTMLButtonElement>('[data-svg-sample]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        loadSource(SAMPLES[key], `${key}-inverted.svg`);
+      });
+    });
+
+    rawInput.addEventListener('input', () => {
+      sourceSvg = rawInput.value;
+      overrides.clear();
+      processSvg();
+    });
+
+    const handleFile = async (file: File) => {
+      const text = await file.text();
+      loadSource(text, file.name.replace(/\.svg$/i, '') + '-inverted.svg');
+    };
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (f) handleFile(f);
+    });
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drag-over');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) handleFile(f);
+    });
+
+    dlBtn.addEventListener('click', () => {
+      const blob = new Blob([outputSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    const copyWithFeedback = async (btn: HTMLButtonElement, text: string) => {
+      if (!navigator.clipboard) return;
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = copiedLabel;
+        setTimeout(() => (btn.textContent = orig), 1400);
+      } catch {}
+    };
+
+    copyBtn.addEventListener('click', () => copyWithFeedback(copyBtn, outputSvg));
+    dataUriBtn.addEventListener('click', () => {
+      const uri = `url("data:image/svg+xml,${encodeURIComponent(outputSvg)}")`;
+      copyWithFeedback(dataUriBtn, uri);
+    });
+
+    loadSource(SAMPLES.logo, 'optical-logo-inverted.svg');
+  });
+</script>

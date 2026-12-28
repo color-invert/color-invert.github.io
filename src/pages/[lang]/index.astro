@@ -1,0 +1,23 @@
+---
+import ToolPageShell from '../../components/ToolPageShell.astro';
+import ImageWorkbench from '../../components/ImageWorkbench.astro';
+import { SECONDARY_LOCALES, getTranslations, type LocaleCode } from '../../i18n';
+
+export function getStaticPaths() {
+  return SECONDARY_LOCALES.map((lang) => ({
+    params: { lang },
+    props: { locale: lang },
+  }));
+}
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<ToolPageShell locale={locale} route="" copy={t.pages.home} isHome={true}>
+  <ImageWorkbench locale={locale} defaultMode="rgb" defaultSample="photo" />
+</ToolPageShell>

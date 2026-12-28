@@ -1,0 +1,71 @@
+---
+import { localizedPath, type LocaleCode } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+import { EXTRA_TOOLS } from '../i18n/extra-tools';
+
+interface Props {
+  locale: LocaleCode;
+  excludeRoute?: string;
+}
+
+const { locale, excludeRoute } = Astro.props;
+const t = getTranslations(locale);
+const extra = EXTRA_TOOLS[locale] ?? EXTRA_TOOLS.en;
+
+const tools = [
+  {
+    route: '',
+    title: t.nav.imageInvert,
+    desc: t.pages.home.subtitle,
+  },
+  {
+    route: 'svg-inverter',
+    title: extra.navSvg,
+    desc: extra.svg.subtitle,
+  },
+  {
+    route: 'batch-invert',
+    title: t.nav.batchInvert,
+    desc: t.pages.batch.subtitle,
+  },
+  {
+    route: 'film-negative-converter',
+    title: t.nav.filmNegative,
+    desc: t.pages.film.subtitle,
+  },
+  {
+    route: 'color-code-inverter',
+    title: t.nav.colorCode,
+    desc: t.pages.colorCode.subtitle,
+  },
+  {
+    route: 'contrast-checker',
+    title: t.nav.contrast,
+    desc: t.pages.contrast.subtitle,
+  },
+  {
+    route: 'color-blind-simulator',
+    title: t.nav.cvd,
+    desc: t.pages.cvd.subtitle,
+  },
+  {
+    route: 'afterimage-illusion',
+    title: extra.navAfterimage,
+    desc: extra.afterimage.subtitle,
+  },
+].filter((tool) => tool.route !== excludeRoute);
+---
+
+<section class="content-section">
+  <div class="container">
+    <h2>{t.ui.relatedToolsTitle}</h2>
+    <div class="related-grid">
+      {tools.map((tool) => (
+        <a class="related-link" href={localizedPath(locale, tool.route)}>
+          <span class="related-link-title">{tool.title}</span>
+          <span class="related-link-desc">{tool.desc}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+export interface CrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: CrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {items.map((item, idx) => {
+      const isLast = idx === items.length - 1;
+      return (
+        <li>
+          {isLast || !item.href ? (
+            <span aria-current="page">{item.label}</span>
+          ) : (
+            <a href={item.href}>{item.label}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

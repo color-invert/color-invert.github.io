@@ -1,0 +1,26 @@
+---
+import type { FaqEntry } from '../i18n/types';
+
+interface Props {
+  title: string;
+  items: FaqEntry[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="content-section">
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="faq-list">
+      {items.map((item, i) => (
+        <details class="faq-item" open={i === 0}>
+          <summary>{item.q}</summary>
+          <div class="faq-answer">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqSection from './FaqSection.astro';
+import RelatedTools from './RelatedTools.astro';
+import {
+  SITE_URL,
+  absoluteUrl,
+  getTranslations,
+  localizedPath,
+  type LocaleCode,
+  type ToolPageCopy,
+} from '../i18n';
+import type { CrumbItem } from './Breadcrumbs.astro';
+
+interface Props {
+  locale: LocaleCode;
+  route: string;
+  copy: ToolPageCopy;
+  appName?: string;
+  isHome?: boolean;
+}
+
+const { locale, route, copy, appName, isHome = false } = Astro.props;
+const t = getTranslations(locale);
+const pageUrl = absoluteUrl(localizedPath(locale, route));
+
+const NOSCRIPT_MSG: Record<LocaleCode, string> = {
+  en: 'JavaScript is required to run local HTML5 Canvas image and color processing in your browser.',
+  es: 'Se requiere JavaScript para ejecutar el procesamiento local de imágenes y colores en tu navegador.',
+  fr: 'JavaScript est requis pour exécuter le traitement local des images et des couleurs dans votre navigateur.',
+  de: 'JavaScript ist erforderlich, um die lokale Bild- und Farbverarbeitung im Browser auszuführen.',
+  pt: 'JavaScript é necessário para executar o processamento local de imagens e cores no navegador.',
+  ru: 'Для локальной обработки изображений и цветов через HTML5 Canvas в браузере требуется JavaScript.',
+  ja: 'ブラウザ内でローカル画像・カラー処理を実行するには JavaScript が必要です。',
+  ko: '브라우저에서 로컬 이미지 및 색상 처리를 실행하려면 JavaScript가 필요합니다.',
+  zh: '需要在浏览器中启用 JavaScript 才能运行本地 Canvas 图像与颜色处理。',
+  it: 'JavaScript è necessario per eseguire l’elaborazione locale di immagini e colori nel browser.',
+};
+
+const breadcrumbs: CrumbItem[] = isHome
+  ? []
+  : [
+      { label: t.ui.homeCrumb, href: localizedPath(locale, '') },
+      { label: copy.h1 },
+    ];
+
+const schemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: appName || copy.h1,
+    url: pageUrl,
+    image: `${SITE_URL}/og-cover.jpg`,
+    description: copy.metaDescription,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    softwareVersion: '1.0',
+    browserRequirements: 'Requires HTML5 Canvas and JavaScript',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    featureList: copy.features.map((f) => f.title),
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+];
+
+if (isHome) {
+  schemas.unshift(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: t.siteName,
+      url: SITE_URL,
+      logo: `${SITE_URL}/favicon.svg`,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: t.siteName,
+      url: SITE_URL,
+      inLanguage: locale,
+      description: copy.metaDescription,
+      publisher: {
+        '@type': 'Organization',
+        name: t.siteName,
+        url: SITE_URL,
+      },
+    }
+  );
+}
+---
+
+<BaseLayout
+  locale={locale}
+  route={route}
+  multilingual={true}
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  breadcrumbs={breadcrumbs}
+  jsonLd={schemas}
+>
+  <div class="container">
+    <header class="tool-hero">
+      <h1>{copy.h1}</h1>
+      <p>{copy.subtitle}</p>
+    </header>
+
+    <noscript>
+      <p style="padding:12px 16px; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--bg-well); margin-bottom:16px;">
+        {NOSCRIPT_MSG[locale]}
+      </p>
+    </noscript>
+
+    <slot />
+  </div>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>{copy.howToTitle}</h2>
+      <div class="steps-grid">
+        {copy.steps.map((step, i) => (
+          <div class="step-item">
+            <span class="step-num" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>{copy.featuresTitle}</h2>
+      <div class="features-grid">
+        {copy.features.map((feat) => (
+          <div class="feature-cell">
+            <h3>{feat.title}</h3>
+            <p>{feat.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <slot name="extra-content" />
+
+  <RelatedTools locale={locale} excludeRoute={route} />
+
+  <FaqSection title={copy.faqTitle} items={copy.faqs} />
+</BaseLayout>

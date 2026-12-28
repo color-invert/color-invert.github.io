@@ -1,0 +1,12 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import BatchWorkbench from '../components/BatchWorkbench.astro';
+import { getTranslations } from '../i18n';
+
+const locale = 'en';
+const t = getTranslations(locale);
+---
+
+<ToolPageShell locale={locale} route="batch-invert" copy={t.pages.batch}>
+  <BatchWorkbench locale={locale} />
+</ToolPageShell>

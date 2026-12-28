@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import { getTranslations, localizedPath } from '../i18n';
+
+const locale = 'en';
+const t = getTranslations(locale);
+const p = t.pages.privacy;
+---
+
+<BaseLayout
+  locale={locale}
+  route="privacy"
+  multilingual={true}
+  title={p.metaTitle}
+  description={p.metaDescription}
+  breadcrumbs={[
+    { label: t.ui.homeCrumb, href: localizedPath(locale, '') },
+    { label: t.nav.privacy },
+  ]}
+>
+  <div class="container">
+    <header class="tool-hero">
+      <h1>{p.h1}</h1>
+      <p>{p.subtitle}</p>
+    </header>
+  </div>
+
+  <section class="content-section">
+    <div class="container prose">
+      <h2>Local File API & HTML5 Canvas architecture</h2>
+      <p>{p.paragraphs[0]}</p>
+
+      <h2>Zero server transmission & DevTools verification</h2>
+      <p>{p.paragraphs[1]}</p>
+
+      <h2>Minimal browser storage & no tracking cookies</h2>
+      <p>{p.paragraphs[2]}</p>
+
+      <h2>Android App Privacy Policy</h2>
+      <p>
+        Using our native Android app (<code>com.colorinvert.studio</code>)? View the dedicated{' '}
+        <a href="/android-privacy/">Color Invert Android App Privacy Policy</a> for Google Play permission and MediaStore details.
+      </p>
+    </div>
+  </section>
+
+  <RelatedTools locale={locale} />
+</BaseLayout>

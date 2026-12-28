@@ -1,0 +1,378 @@
+---
+import { getTranslations, type LocaleCode } from '../i18n';
+import type { CvdType } from '../lib/color-math';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const u = getTranslations(locale).ui;
+
+const PROFILES: Array<{ id: CvdType; name: string; desc: string }> = [
+  { id: 'normal', name: 'Normal', desc: '100% RGB' },
+  { id: 'protanopia', name: 'Protanopia', desc: 'L-cone 0% (~1%)' },
+  { id: 'protanomaly', name: 'Protanomaly', desc: 'L-cone (~1%)' },
+  { id: 'deuteranopia', name: 'Deuteranopia', desc: 'M-cone 0% (~1%)' },
+  { id: 'deuteranomaly', name: 'Deuteranomaly', desc: 'M-cone (~5%)' },
+  { id: 'tritanopia', name: 'Tritanopia', desc: 'S-cone 0% (<0.01%)' },
+  { id: 'tritanomaly', name: 'Tritanomaly', desc: 'S-cone (<0.01%)' },
+  { id: 'achromatopsia', name: 'Achromatopsia', desc: 'Luma (0%)' },
+];
+
+const EXTRA_LABELS: Record<LocaleCode, { fullView: string; splitView: string; severity: string; chartLabel: string; palettePerception: string }> = {
+  en: { fullView: 'Full simulation', splitView: 'Split compare', severity: 'Simulation severity', chartLabel: 'Test chart', palettePerception: 'Status palette perception:' },
+  ru: { fullView: 'Весь кадр', splitView: 'Шторка до/после', severity: 'Интенсивность симуляции', chartLabel: 'Тест-карта', palettePerception: 'Восприятие палитры статусов:' },
+  es: { fullView: 'Vista completa', splitView: 'Dividir', severity: 'Intensidad', chartLabel: 'Carta CVD', palettePerception: 'Percepción de paleta de estado:' },
+  fr: { fullView: 'Plein écran', splitView: 'Comparaison', severity: 'Intensité', chartLabel: 'Mire test', palettePerception: 'Perception de la palette :' },
+  de: { fullView: 'Vollbild', splitView: 'Vergleich', severity: 'Stärke', chartLabel: 'Testtafel', palettePerception: 'Wahrnehmung der Statuspalette:' },
+  pt: { fullView: 'Tela cheia', splitView: 'Dividir', severity: 'Intensidade', chartLabel: 'Carta teste', palettePerception: 'Percepção da paleta de status:' },
+  ja: { fullView: '全体表示', splitView: '分割比較', severity: 'シミュレーション強度', chartLabel: 'テスト図', palettePerception: 'ステータスパレットの見え方:' },
+  ko: { fullView: '전체 보기', splitView: '분할 비교', severity: '시뮬레이션 강도', chartLabel: '테스트 차트', palettePerception: '상태 팔레트 인지 비교:' },
+  zh: { fullView: '完整模拟', splitView: '分屏对比', severity: '模拟强度', chartLabel: '色觉测试图', palettePerception: '状态色板模拟感知：' },
+  it: { fullView: 'Vista completa', splitView: 'Confronta', severity: 'Intensità', chartLabel: 'Mira test', palettePerception: 'Percezione palette di stato:' },
+};
+
+const ex = EXTRA_LABELS[locale] ?? EXTRA_LABELS.en;
+---
+
+<section class="color-workspace" data-cvd-workbench>
+  <div class="workbench" style="margin-bottom:0;">
+    <div class="stage-panel">
+      <div class="stage-toolbar">
+        <div class="segmented" role="group" aria-label="Simulation view">
+          <button type="button" data-cvd-view="full" aria-pressed="true">{ex.fullView}</button>
+          <button type="button" data-cvd-view="split" aria-pressed="false">{ex.splitView}</button>
+        </div>
+
+        <div class="sample-bar">
+          <span class="meta-stats" data-cvd-active-label style="font-weight:600; color:var(--accent-primary);">Deuteranopia (100%)</span>
+          <button type="button" class="chip-btn" data-cvd-sample="cvd" aria-pressed="true">{ex.chartLabel}</button>
+          <button type="button" class="chip-btn" data-cvd-sample="ui" aria-pressed="false">{u.sampleUi}</button>
+          <button type="button" class="chip-btn" data-cvd-sample="photo" aria-pressed="false">{u.samplePhoto}</button>
+        </div>
+      </div>
+
+      <div class="stage-viewport" data-cvd-dropzone>
+        <div class="compare-frame" data-cvd-frame>
+          <div class="compare-after-layer">
+            <canvas width="960" height="600" data-cvd-after></canvas>
+          </div>
+          <div class="compare-before-layer" data-cvd-before-layer hidden style="clip-path: inset(0 50% 0 0);">
+            <canvas width="960" height="600" data-cvd-before></canvas>
+          </div>
+          <div
+            class="compare-divider"
+            data-cvd-divider
+            hidden
+            role="slider"
+            tabindex="0"
+            aria-label="Simulation split"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          >
+            <div class="compare-handle" aria-hidden="true">↔</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-strip-bar">
+        <span class="palette-strip-title">{ex.palettePerception}</span>
+        <div class="palette-pairs" data-cvd-palette></div>
+      </div>
+    </div>
+
+    <aside class="inspector-panel">
+      <label class="upload-zone" data-cvd-upload>
+        <input type="file" accept="image/*" class="sr-only" data-cvd-file />
+        <span class="upload-zone-title">{u.uploadTitle}</span>
+        <span class="upload-zone-hint">{u.uploadHint}</span>
+      </label>
+
+      <div class="control-group">
+        <div class="control-header"><span>{u.cvdProfileLabel}</span></div>
+        <div class="mode-grid">
+          {PROFILES.map((p) => (
+            <button
+              type="button"
+              class="mode-btn"
+              data-cvd-profile={p.id}
+              aria-pressed={p.id === 'deuteranopia' ? 'true' : 'false'}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-header" for="cvd-severity">
+          <span>{ex.severity}</span>
+          <span class="control-val" data-cvd-severity-val>100%</span>
+        </label>
+        <input id="cvd-severity" type="range" min="0" max="100" value="100" data-cvd-severity />
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary" data-cvd-download>{u.cvdDownloadBtn}</button>
+      </div>
+    </aside>
+  </div>
+
+  <div>
+    <h2 style="margin:0 0 8px; font-size:1.25rem;">{u.cvdMatrixTitle}</h2>
+    <div class="cvd-matrix-grid">
+      {PROFILES.map((p) => (
+        <button
+          type="button"
+          class="cvd-tile"
+          data-cvd-tile={p.id}
+          aria-pressed={p.id === 'deuteranopia' ? 'true' : 'false'}
+          style="padding:0; text-align:left; font-family:inherit;"
+        >
+          <canvas data-tile-canvas={p.id}></canvas>
+          <div class="cvd-tile-meta">
+            <strong>{p.name}</strong>
+            <span>{p.desc}</span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { simulateCvdImageData } from '../lib/image-engine';
+  import { loadSampleCanvas, type SampleKind } from '../lib/samples';
+  import { parseColor, rgbToHex, simulateCvdColor, type CvdType } from '../lib/color-math';
+
+  const ALL_PROFILES: CvdType[] = [
+    'normal',
+    'protanopia',
+    'protanomaly',
+    'deuteranopia',
+    'deuteranomaly',
+    'tritanopia',
+    'tritanomaly',
+    'achromatopsia',
+  ];
+
+  const TEST_SWATCHES = ['#DC2626', '#16A34A', '#EAB308', '#2563EB', '#9333EA'];
+
+  document.querySelectorAll<HTMLElement>('[data-cvd-workbench]').forEach((root) => {
+    const beforeCanvas = root.querySelector<HTMLCanvasElement>('[data-cvd-before]')!;
+    const afterCanvas = root.querySelector<HTMLCanvasElement>('[data-cvd-after]')!;
+    const frame = root.querySelector<HTMLElement>('[data-cvd-frame]')!;
+    const beforeLayer = root.querySelector<HTMLElement>('[data-cvd-before-layer]')!;
+    const divider = root.querySelector<HTMLElement>('[data-cvd-divider]')!;
+    const activeLabel = root.querySelector<HTMLElement>('[data-cvd-active-label]')!;
+    const paletteEl = root.querySelector<HTMLElement>('[data-cvd-palette]')!;
+    const severityInput = root.querySelector<HTMLInputElement>('[data-cvd-severity]')!;
+    const severityVal = root.querySelector<HTMLElement>('[data-cvd-severity-val]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-cvd-file]')!;
+    const downloadBtn = root.querySelector<HTMLButtonElement>('[data-cvd-download]')!;
+    const dropzones = root.querySelectorAll<HTMLElement>('[data-cvd-dropzone], [data-cvd-upload]');
+
+    let sourceData: ImageData | null = null;
+    let thumbData: ImageData | null = null;
+    let activeProfile: CvdType = 'deuteranopia';
+    let viewMode: 'full' | 'split' = 'full';
+    let severity = 100;
+    let splitPct = 50;
+
+    function updateViewMode() {
+      const isSplit = viewMode === 'split';
+      beforeLayer.hidden = !isSplit;
+      divider.hidden = !isSplit;
+      if (isSplit) {
+        beforeLayer.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+        divider.style.left = `${splitPct}%`;
+        divider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+      }
+    }
+
+    function renderPaletteBar() {
+      paletteEl.innerHTML = '';
+      const f = severity / 100;
+      for (const hex of TEST_SWATCHES) {
+        const orig = parseColor(hex)!;
+        const simFull = simulateCvdColor(orig, activeProfile);
+        const blended = {
+          r: Math.round(orig.r + (simFull.r - orig.r) * f),
+          g: Math.round(orig.g + (simFull.g - orig.g) * f),
+          b: Math.round(orig.b + (simFull.b - orig.b) * f),
+        };
+        const simHex = rgbToHex(blended);
+        const pill = document.createElement('span');
+        pill.className = 'palette-pair-btn';
+        pill.style.cursor = 'default';
+        pill.innerHTML = `<span class="palette-dual-dot"><span style="background:${hex}"></span><span style="background:${simHex}"></span></span><span>${simHex}</span>`;
+        paletteEl.appendChild(pill);
+      }
+    }
+
+    function renderMain() {
+      if (!sourceData) return;
+      const fullSim = simulateCvdImageData(sourceData, activeProfile);
+      let out = fullSim;
+
+      if (severity < 100) {
+        const f = severity / 100;
+        out = new ImageData(sourceData.width, sourceData.height);
+        const s = sourceData.data;
+        const t = fullSim.data;
+        const d = out.data;
+        for (let i = 0; i < s.length; i += 4) {
+          d[i] = Math.round(s[i] + (t[i] - s[i]) * f);
+          d[i + 1] = Math.round(s[i + 1] + (t[i + 1] - s[i + 1]) * f);
+          d[i + 2] = Math.round(s[i + 2] + (t[i + 2] - s[i + 2]) * f);
+          d[i + 3] = s[i + 3];
+        }
+      }
+
+      afterCanvas.width = out.width;
+      afterCanvas.height = out.height;
+      afterCanvas.getContext('2d')?.putImageData(out, 0, 0);
+
+      const nice = activeProfile.charAt(0).toUpperCase() + activeProfile.slice(1);
+      activeLabel.textContent = `${nice} (${severity}%)`;
+
+      root.querySelectorAll<HTMLButtonElement>('[data-cvd-profile], [data-cvd-tile]').forEach((b) => {
+        const val = b.dataset.cvdProfile || b.dataset.cvdTile;
+        b.setAttribute('aria-pressed', val === activeProfile ? 'true' : 'false');
+      });
+      renderPaletteBar();
+    }
+
+    function renderMatrix() {
+      if (!thumbData) return;
+      for (const p of ALL_PROFILES) {
+        const c = root.querySelector<HTMLCanvasElement>(`[data-tile-canvas="${p}"]`);
+        if (!c) continue;
+        const sim = simulateCvdImageData(thumbData, p);
+        c.width = sim.width;
+        c.height = sim.height;
+        c.getContext('2d')?.putImageData(sim, 0, 0);
+      }
+    }
+
+    function loadSource(srcCanvas: HTMLCanvasElement) {
+      beforeCanvas.width = srcCanvas.width;
+      beforeCanvas.height = srcCanvas.height;
+      const ctx = beforeCanvas.getContext('2d', { willReadFrequently: true })!;
+      ctx.drawImage(srcCanvas, 0, 0);
+      sourceData = ctx.getImageData(0, 0, srcCanvas.width, srcCanvas.height);
+
+      const tw = 320;
+      const th = Math.max(120, Math.round((srcCanvas.height / srcCanvas.width) * tw));
+      const tc = document.createElement('canvas');
+      tc.width = tw;
+      tc.height = th;
+      const tctx = tc.getContext('2d', { willReadFrequently: true })!;
+      tctx.drawImage(srcCanvas, 0, 0, tw, th);
+      thumbData = tctx.getImageData(0, 0, tw, th);
+
+      renderMain();
+      renderMatrix();
+    }
+
+    function loadFile(file: File) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth || img.width;
+        c.height = img.naturalHeight || img.height;
+        c.getContext('2d')?.drawImage(img, 0, 0);
+        loadSource(c);
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cvd-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.cvdView as 'full' | 'split';
+        root.querySelectorAll<HTMLButtonElement>('[data-cvd-view]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        updateViewMode();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cvd-profile], [data-cvd-tile]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeProfile = (btn.dataset.cvdProfile || btn.dataset.cvdTile) as CvdType;
+        renderMain();
+      });
+    });
+
+    severityInput.addEventListener('input', () => {
+      severity = Number(severityInput.value);
+      severityVal.textContent = `${severity}%`;
+      renderMain();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cvd-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.cvdSample as SampleKind;
+        root.querySelectorAll<HTMLButtonElement>('[data-cvd-sample]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        loadSampleCanvas(kind).then(loadSource);
+      });
+    });
+
+    let dragging = false;
+    function setSplitX(clientX: number) {
+      const rect = frame.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      splitPct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+      updateViewMode();
+    }
+    divider.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      divider.setPointerCapture(e.pointerId);
+      setSplitX(e.clientX);
+    });
+    divider.addEventListener('pointermove', (e) => {
+      if (dragging) setSplitX(e.clientX);
+    });
+    divider.addEventListener('pointerup', () => (dragging = false));
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (f) loadFile(f);
+    });
+    dropzones.forEach((z) => {
+      z.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        z.classList.add('drag-over');
+      });
+      z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+      z.addEventListener('drop', (e) => {
+        e.preventDefault();
+        z.classList.remove('drag-over');
+        const f = e.dataTransfer?.files?.[0];
+        if (f && f.type.startsWith('image/')) loadFile(f);
+      });
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      afterCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cvd-${activeProfile}-${severity}pct.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 'image/png');
+    });
+
+    updateViewMode();
+    loadSampleCanvas('cvd').then(loadSource);
+  });
+</script>

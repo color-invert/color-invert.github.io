@@ -1,0 +1,321 @@
+---
+import { getTranslations, type LocaleCode } from '../i18n';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const u = getTranslations(locale).ui;
+---
+
+<section
+  class="workbench"
+  data-batch-workbench
+  data-toggle-label={u.batchTogglePreview}
+  data-download-label={u.downloadBtn}
+>
+  <div class="stage-panel">
+    <div class="stage-toolbar">
+      <div class="meta-stats">
+        <span data-batch-count>0 / 50</span>
+      </div>
+      <div class="sample-bar">
+        <button type="button" class="chip-btn" data-add-samples>{u.samplesLabel} +3</button>
+        <button type="button" class="chip-btn" data-batch-clear>{u.batchClear}</button>
+      </div>
+    </div>
+
+    <div class="stage-viewport" data-batch-dropzone style="align-items: stretch; justify-content: flex-start; min-height: 360px; max-height: none;">
+      <div data-batch-empty style="margin: auto; text-align: center; max-width: 44ch; padding: 32px 16px;">
+        <p style="font-weight: 600; margin: 0 0 8px;">{u.batchEmpty}</p>
+        <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0;">{u.batchLimitNote}</p>
+      </div>
+      <div class="batch-grid" data-batch-grid hidden style="width: 100%;"></div>
+    </div>
+  </div>
+
+  <aside class="inspector-panel" aria-label="Batch controls">
+    <label class="upload-zone" data-batch-upload>
+      <input type="file" accept="image/*" multiple class="sr-only" data-batch-input />
+      <span class="upload-zone-title">{u.batchAddBtn}</span>
+      <span class="upload-zone-hint">{u.uploadHint}</span>
+    </label>
+
+    <div class="control-group">
+      <label class="control-header" for="batch-mode"><span>{u.modeLabel}</span></label>
+      <select id="batch-mode" class="select-input" data-batch-mode>
+        <option value="rgb">{u.modeRgb}</option>
+        <option value="hue-preserve">{u.modeHue}</option>
+        <option value="grayscale">{u.modeGrayscale}</option>
+        <option value="film-c41">{u.modeFilmC41}</option>
+        <option value="film-bw">{u.modeFilmBw}</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="control-header" for="batch-strength">
+        <span>{u.strengthLabel}</span>
+        <span class="control-val" data-batch-strength-val>100%</span>
+      </label>
+      <input id="batch-strength" type="range" min="0" max="100" value="100" data-batch-strength />
+    </div>
+
+    <div class="control-group">
+      <label class="toggle-pill">
+        <input type="checkbox" checked data-batch-alpha /> {u.preserveAlpha}
+      </label>
+    </div>
+
+    <div class="control-group">
+      <label class="control-header" for="batch-fmt"><span>{u.exportFormat}</span></label>
+      <select id="batch-fmt" class="select-input" data-batch-fmt>
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG (92%)</option>
+        <option value="image/webp">WebP (92%)</option>
+      </select>
+    </div>
+
+    <div class="action-stack">
+      <button type="button" class="btn btn-primary" data-batch-zip disabled>{u.batchDownloadZip}</button>
+    </div>
+  </aside>
+</section>
+
+<script>
+  import { DEFAULT_INVERT_OPTIONS, processImageData, type InvertMode } from '../lib/image-engine';
+  import { loadSampleCanvas, type SampleKind } from '../lib/samples';
+  import { createZipBlob } from '../lib/zip';
+
+  interface BatchItem {
+    id: string;
+    name: string;
+    sourceData: ImageData;
+    origUrl: string;
+    invUrl: string;
+    invBlob: Blob | null;
+    showOrig: boolean;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-batch-workbench]').forEach((root) => {
+    const fileInput = root.querySelector<HTMLInputElement>('[data-batch-input]')!;
+    const dropzones = root.querySelectorAll<HTMLElement>('[data-batch-dropzone], [data-batch-upload]');
+    const grid = root.querySelector<HTMLElement>('[data-batch-grid]')!;
+    const emptyEl = root.querySelector<HTMLElement>('[data-batch-empty]')!;
+    const countEl = root.querySelector<HTMLElement>('[data-batch-count]')!;
+    const modeSelect = root.querySelector<HTMLSelectElement>('[data-batch-mode]')!;
+    const strengthInput = root.querySelector<HTMLInputElement>('[data-batch-strength]')!;
+    const strengthVal = root.querySelector<HTMLElement>('[data-batch-strength-val]')!;
+    const alphaCheck = root.querySelector<HTMLInputElement>('[data-batch-alpha]')!;
+    const fmtSelect = root.querySelector<HTMLSelectElement>('[data-batch-fmt]')!;
+    const zipBtn = root.querySelector<HTMLButtonElement>('[data-batch-zip]')!;
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-batch-clear]')!;
+    const sampleBtn = root.querySelector<HTMLButtonElement>('[data-add-samples]')!;
+    const toggleLabel = root.dataset.toggleLabel || 'Toggle';
+
+    const items: BatchItem[] = [];
+    const MAX_ITEMS = 50;
+
+    function getExt(mime: string) {
+      return mime === 'image/jpeg' ? 'jpg' : mime === 'image/webp' ? 'webp' : 'png';
+    }
+
+    async function processItem(item: BatchItem) {
+      const opts = {
+        ...DEFAULT_INVERT_OPTIONS,
+        mode: modeSelect.value as InvertMode,
+        strength: Number(strengthInput.value),
+        preserveAlpha: alphaCheck.checked,
+      };
+      const outData = processImageData(item.sourceData, opts);
+      const c = document.createElement('canvas');
+      c.width = outData.width;
+      c.height = outData.height;
+      c.getContext('2d')?.putImageData(outData, 0, 0);
+
+      const mime = fmtSelect.value;
+      const blob = await new Promise<Blob | null>((resolve) =>
+        c.toBlob((b) => resolve(b), mime, mime === 'image/png' ? undefined : 0.92)
+      );
+      if (item.invUrl) URL.revokeObjectURL(item.invUrl);
+      item.invBlob = blob;
+      item.invUrl = blob ? URL.createObjectURL(blob) : '';
+    }
+
+    function renderGrid() {
+      countEl.textContent = `${items.length} / ${MAX_ITEMS}`;
+      emptyEl.hidden = items.length > 0;
+      grid.hidden = items.length === 0;
+      zipBtn.disabled = items.length === 0;
+
+      grid.innerHTML = '';
+      for (const item of items) {
+        const card = document.createElement('div');
+        card.className = 'batch-card';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'batch-thumb';
+        const img = document.createElement('img');
+        img.src = item.showOrig ? item.origUrl : item.invUrl;
+        img.alt = item.name;
+        thumb.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'batch-card-body';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'batch-name';
+        nameEl.textContent = item.name;
+
+        const actions = document.createElement('div');
+        actions.className = 'batch-card-actions';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn btn-secondary';
+        toggleBtn.textContent = toggleLabel;
+        toggleBtn.addEventListener('click', () => {
+          item.showOrig = !item.showOrig;
+          img.src = item.showOrig ? item.origUrl : item.invUrl;
+        });
+
+        const dlBtn = document.createElement('button');
+        dlBtn.type = 'button';
+        dlBtn.className = 'btn btn-primary';
+        dlBtn.textContent = '↓';
+        dlBtn.setAttribute('aria-label', `Download ${item.name}`);
+        dlBtn.addEventListener('click', () => {
+          if (!item.invBlob) return;
+          const url = URL.createObjectURL(item.invBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${item.name.replace(/\.[^.]+$/, '')}-inverted.${getExt(fmtSelect.value)}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        actions.append(toggleBtn, dlBtn);
+        body.append(nameEl, actions);
+        card.append(thumb, body);
+        grid.appendChild(card);
+      }
+    }
+
+    async function reprocessAll() {
+      for (const item of items) {
+        await processItem(item);
+      }
+      renderGrid();
+    }
+
+    async function addCanvasItem(canvas: HTMLCanvasElement, name: string) {
+      if (items.length >= MAX_ITEMS) return;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+      const sourceData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const origBlob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
+      const item: BatchItem = {
+        id: `${Date.now()}-${Math.random()}`,
+        name,
+        sourceData,
+        origUrl: origBlob ? URL.createObjectURL(origBlob) : '',
+        invUrl: '',
+        invBlob: null,
+        showOrig: false,
+      };
+      await processItem(item);
+      items.push(item);
+    }
+
+    async function handleFiles(fileList: FileList | File[]) {
+      const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      for (const file of files) {
+        if (items.length >= MAX_ITEMS) break;
+        const url = URL.createObjectURL(file);
+        await new Promise<void>((resolve) => {
+          const img = new Image();
+          img.onload = async () => {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth || img.width;
+            c.height = img.naturalHeight || img.height;
+            c.getContext('2d')?.drawImage(img, 0, 0);
+            await addCanvasItem(c, file.name);
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.src = url;
+        });
+      }
+      renderGrid();
+    }
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files) handleFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    dropzones.forEach((z) => {
+      z.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        z.classList.add('drag-over');
+      });
+      z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+      z.addEventListener('drop', (e) => {
+        e.preventDefault();
+        z.classList.remove('drag-over');
+        if (e.dataTransfer?.files) handleFiles(e.dataTransfer.files);
+      });
+    });
+
+    modeSelect.addEventListener('change', reprocessAll);
+    alphaCheck.addEventListener('change', reprocessAll);
+    fmtSelect.addEventListener('change', reprocessAll);
+    strengthInput.addEventListener('input', () => {
+      strengthVal.textContent = `${strengthInput.value}%`;
+    });
+    strengthInput.addEventListener('change', reprocessAll);
+
+    sampleBtn.addEventListener('click', async () => {
+      const kinds: SampleKind[] = ['photo', 'ui', 'diagram'];
+      for (const k of kinds) {
+        const c = await loadSampleCanvas(k);
+        await addCanvasItem(c, `sample-${k}.jpg`);
+      }
+      renderGrid();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      for (const item of items) {
+        if (item.origUrl) URL.revokeObjectURL(item.origUrl);
+        if (item.invUrl) URL.revokeObjectURL(item.invUrl);
+      }
+      items.length = 0;
+      renderGrid();
+    });
+
+    zipBtn.addEventListener('click', async () => {
+      const ext = getExt(fmtSelect.value);
+      const entries = [];
+      const seen = new Map<string, number>();
+      for (const item of items) {
+        if (!item.invBlob) continue;
+        const base = item.name.replace(/\.[^.]+$/, '');
+        const count = seen.get(base) ?? 0;
+        seen.set(base, count + 1);
+        const suffix = count > 0 ? `-${count}` : '';
+        const buf = new Uint8Array(await item.invBlob.arrayBuffer());
+        entries.push({ name: `${base}${suffix}-inverted.${ext}`, data: buf });
+      }
+      const zipBlob = createZipBlob(entries);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'color-invert-batch.zip';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+  });
+</script>

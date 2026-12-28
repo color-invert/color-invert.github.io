@@ -1,0 +1,238 @@
+---
+import { getTranslations, type LocaleCode } from '../i18n';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const u = getTranslations(locale).ui;
+---
+
+<section
+  class="color-workspace"
+  data-color-workbench
+  data-copy-label={u.copyBtn}
+  data-copied-label={u.copiedLabel}
+>
+  <div class="color-input-bar">
+    <input
+      type="color"
+      class="color-picker-native"
+      value="#1632A6"
+      aria-label={u.colorInputLabel}
+      data-color-picker
+    />
+    <div style="flex: 1 1 240px;">
+      <label class="sr-only" for="ci-color-text">{u.colorInputLabel}</label>
+      <input
+        id="ci-color-text"
+        type="text"
+        class="text-input"
+        value="#1632A6"
+        placeholder="#1E40FF / rgb(30, 64, 255) / oklch(52% 0.25 264)"
+        data-color-text
+      />
+    </div>
+    <button type="button" class="btn btn-secondary" data-random-color>{u.colorRandomBtn}</button>
+    <div class="sample-bar">
+      {['#1E40FF', '#16A34A', '#DC2626', '#F59E0B', '#14171F'].map((hex) => (
+        <button
+          type="button"
+          class="chip-btn"
+          data-preset-hex={hex}
+          aria-label={hex}
+        >
+          <span class="swatch-dot" style={`background:${hex}; margin-right:5px;`}></span>{hex}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="color-results-grid" data-swatch-grid>
+    {[
+      { id: 'orig', title: u.colorOriginal, sub: 'HEX / RGB / HSL / OKLCH' },
+      { id: 'rgb', title: u.colorRgbInverse, sub: u.colorRgbSub },
+      { id: 'oklch', title: u.colorOklchInverse, sub: u.colorOklchSub },
+      { id: 'hue', title: u.colorHueComplement, sub: u.colorHueSub },
+    ].map((card) => (
+      <article class="swatch-card" data-swatch-card={card.id}>
+        <div class="swatch-preview" data-preview>
+          <span data-contrast-badge style="font-size:0.75rem; font-family:var(--font-mono); opacity:0.9;"></span>
+          <span data-big-hex style="font-size:1.25rem; font-family:var(--font-mono); letter-spacing:-0.02em;">#1E40FF</span>
+        </div>
+        <div class="swatch-body">
+          <div>
+            <div class="swatch-title">{card.title}</div>
+            <div class="swatch-subtitle">{card.sub}</div>
+          </div>
+          {['hex', 'rgb', 'hsl', 'oklch'].map((fmt) => (
+            <div class="copy-row">
+              <span data-fmt={fmt}>—</span>
+              <button type="button" class="copy-mini-btn" data-copy-fmt={fmt}>{u.copyBtn}</button>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="inspector-panel">
+    <div class="control-header">
+      <span>{u.bulkTitle}</span>
+    </div>
+    <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">{u.bulkHint}</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
+      <textarea
+        class="code-textarea"
+        data-bulk-in
+        aria-label={u.bulkTitle}
+      >{`--bg: #F8F9FA;
+--surface: #FFFFFF;
+--ink: #14171F;
+--accent: #1E40FF;
+--success: #16A34A;`}</textarea>
+      <textarea
+        class="code-textarea"
+        data-bulk-out
+        readonly
+        aria-label="Inverted CSS output"
+      ></textarea>
+    </div>
+    <div class="sample-bar">
+      <button type="button" class="btn btn-primary" data-bulk-run="rgb">{u.bulkBtn} (RGB)</button>
+      <button type="button" class="btn btn-secondary" data-bulk-run="oklch">{u.bulkBtn} (OKLCH Dark Mode)</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    contrastRatio,
+    formatHsl,
+    formatOklch,
+    formatRgb,
+    invertHueComplement,
+    invertOklchLightness,
+    invertRgbMath,
+    parseColor,
+    rgbToHex,
+    type RGB,
+  } from '../lib/color-math';
+
+  document.querySelectorAll<HTMLElement>('[data-color-workbench]').forEach((root) => {
+    const picker = root.querySelector<HTMLInputElement>('[data-color-picker]')!;
+    const textInput = root.querySelector<HTMLInputElement>('[data-color-text]')!;
+    const randomBtn = root.querySelector<HTMLButtonElement>('[data-random-color]')!;
+    const bulkIn = root.querySelector<HTMLTextAreaElement>('[data-bulk-in]')!;
+    const bulkOut = root.querySelector<HTMLTextAreaElement>('[data-bulk-out]')!;
+    const copyLabel = root.dataset.copyLabel || 'Copy';
+    const copiedLabel = root.dataset.copiedLabel || 'Copied';
+
+    function textOn(rgb: RGB): string {
+      const white: RGB = { r: 255, g: 255, b: 255 };
+      const black: RGB = { r: 17, g: 20, b: 28 };
+      return contrastRatio(rgb, white) >= contrastRatio(rgb, black) ? '#FFFFFF' : '#11141C';
+    }
+
+    function updateCard(id: string, rgb: RGB, base: RGB) {
+      const card = root.querySelector<HTMLElement>(`[data-swatch-card="${id}"]`);
+      if (!card) return;
+      const hex = rgbToHex(rgb);
+      const preview = card.querySelector<HTMLElement>('[data-preview]')!;
+      const bigHex = card.querySelector<HTMLElement>('[data-big-hex]')!;
+      const badge = card.querySelector<HTMLElement>('[data-contrast-badge]')!;
+
+      preview.style.background = hex;
+      preview.style.color = textOn(rgb);
+      bigHex.textContent = hex;
+
+      if (id === 'orig') {
+        badge.textContent = '100% input';
+      } else {
+        const ratio = contrastRatio(base, rgb).toFixed(2);
+        badge.textContent = `vs orig ${ratio}:1`;
+      }
+
+      const values: Record<string, string> = {
+        hex,
+        rgb: formatRgb(rgb),
+        hsl: formatHsl(rgb),
+        oklch: formatOklch(rgb),
+      };
+
+      for (const [k, v] of Object.entries(values)) {
+        const el = card.querySelector<HTMLElement>(`[data-fmt="${k}"]`);
+        if (el) el.textContent = v;
+      }
+    }
+
+    function applyColor(rgb: RGB, syncText = true) {
+      const hex = rgbToHex(rgb);
+      picker.value = hex;
+      if (syncText) textInput.value = hex;
+
+      updateCard('orig', rgb, rgb);
+      updateCard('rgb', invertRgbMath(rgb), rgb);
+      updateCard('oklch', invertOklchLightness(rgb), rgb);
+      updateCard('hue', invertHueComplement(rgb), rgb);
+    }
+
+    picker.addEventListener('input', () => {
+      const parsed = parseColor(picker.value);
+      if (parsed) applyColor(parsed, true);
+    });
+
+    textInput.addEventListener('input', () => {
+      const parsed = parseColor(textInput.value);
+      if (parsed) applyColor(parsed, false);
+    });
+
+    randomBtn.addEventListener('click', () => {
+      applyColor({
+        r: Math.floor(Math.random() * 256),
+        g: Math.floor(Math.random() * 256),
+        b: Math.floor(Math.random() * 256),
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-preset-hex]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const parsed = parseColor(btn.dataset.presetHex || '#1E40FF');
+        if (parsed) applyColor(parsed, true);
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-copy-fmt]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const fmt = btn.dataset.copyFmt!;
+        const card = btn.closest('[data-swatch-card]');
+        const text = card?.querySelector<HTMLElement>(`[data-fmt="${fmt}"]`)?.textContent;
+        if (!text || !navigator.clipboard) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = copiedLabel;
+          setTimeout(() => (btn.textContent = copyLabel), 1200);
+        } catch {}
+      });
+    });
+
+    function runBulk(mode: 'rgb' | 'oklch') {
+      const src = bulkIn.value;
+      const converted = src.replace(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g, (match) => {
+        const parsed = parseColor(match);
+        if (!parsed) return match;
+        const inv = mode === 'rgb' ? invertRgbMath(parsed) : invertOklchLightness(parsed);
+        return rgbToHex(inv);
+      });
+      bulkOut.value = converted;
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-bulk-run]').forEach((btn) => {
+      btn.addEventListener('click', () => runBulk(btn.dataset.bulkRun as 'rgb' | 'oklch'));
+    });
+
+    applyColor({ r: 22, g: 50, b: 166 });
+    runBulk('oklch');
+  });
+</script>

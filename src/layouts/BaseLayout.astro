@@ -1,0 +1,200 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/workbench.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs, { type CrumbItem } from '../components/Breadcrumbs.astro';
+import {
+  LOCALES,
+  SITE_URL,
+  absoluteUrl,
+  buildHreflangCluster,
+  getLocaleInfo,
+  type LocaleCode,
+} from '../i18n/locales';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  locale?: LocaleCode;
+  route: string;
+  multilingual?: boolean;
+  noindex?: boolean;
+  title: string;
+  description: string;
+  breadcrumbs?: CrumbItem[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  locale = 'en',
+  route,
+  multilingual = true,
+  noindex = false,
+  title,
+  description,
+  breadcrumbs = [],
+  jsonLd,
+  ogType = 'website',
+} = Astro.props;
+
+const SKIP_LABELS: Record<LocaleCode, string> = {
+  en: 'Skip to main content',
+  es: 'Ir al contenido principal',
+  fr: 'Aller au contenu principal',
+  de: 'Zum Hauptinhalt springen',
+  pt: 'Ir para o conteúdo principal',
+  ru: 'Перейти к основному содержимому',
+  ja: 'メインコンテンツへ移動',
+  ko: '본문으로 건너뛰기',
+  zh: '跳至主要内容',
+  it: 'Vai al contenuto principale',
+};
+
+const t = getTranslations(locale);
+const localeInfo = getLocaleInfo(locale);
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = absoluteUrl(canonicalPath);
+const hreflangs = multilingual && !noindex ? buildHreflangCluster(route) : [];
+const altOgLocales =
+  multilingual && !noindex
+    ? LOCALES.filter((l) => l.code !== locale).map((l) => l.ogLocale)
+    : [];
+
+const structuredDataList: Array<Record<string, unknown>> = [];
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) structuredDataList.push(...jsonLd);
+  else structuredDataList.push(jsonLd);
+}
+if (breadcrumbs.length > 0 && !noindex) {
+  structuredDataList.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.label,
+      item: crumb.href ? absoluteUrl(crumb.href) : canonicalUrl,
+    })),
+  });
+}
+
+const ogImage = `${SITE_URL}/og-cover.jpg`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="content-language" content={locale} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
+    />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+    {hreflangs.map((item) => (
+      <link rel="alternate" hreflang={item.hreflang} href={item.href} />
+    ))}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#F8F9FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:site_name" content={t.siteName} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={localeInfo.ogLocale} />
+    {altOgLocales.map((altLoc) => (
+      <meta property="og:locale:alternate" content={altLoc} />
+    ))}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${t.siteName} — ${title}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {structuredDataList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ci-theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{SKIP_LABELS[locale]}</a>
+    <Header locale={locale} route={route} multilingual={multilingual} />
+    <main id="main-content">
+      {breadcrumbs.length > 0 && (
+        <div class="container">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+      )}
+      <slot />
+    </main>
+    <Footer locale={locale} route={route} multilingual={multilingual} />
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle-btn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('ci-theme', next);
+            } catch (e) {}
+            btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+          });
+        }
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var open = drawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+        document.addEventListener('click', function (ev) {
+          ['lang-picker-details', 'more-tools-details'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && el.hasAttribute('open') && !el.contains(ev.target)) {
+              el.removeAttribute('open');
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

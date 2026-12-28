@@ -1,0 +1,27 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import ImageWorkbench from '../components/ImageWorkbench.astro';
+import { getTranslations } from '../i18n';
+import { FORMAT_PAGES } from '../data/format-pages';
+
+const locale = 'en';
+const t = getTranslations(locale);
+---
+
+<ToolPageShell locale={locale} route="" copy={t.pages.home} isHome={true}>
+  <ImageWorkbench locale={locale} defaultMode="rgb" defaultSample="photo" />
+
+  <section slot="extra-content" class="content-section">
+    <div class="container">
+      <h2>Invert by format or workflow</h2>
+      <div class="related-grid">
+        {FORMAT_PAGES.map((fp) => (
+          <a class="related-link" href={`/${fp.slug}/`}>
+            <span class="related-link-title">{fp.navLabel}</span>
+            <span class="related-link-desc">{fp.subtitle}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</ToolPageShell>

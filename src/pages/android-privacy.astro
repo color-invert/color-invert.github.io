@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import { SITE_URL, absoluteUrl } from '../i18n/locales';
+
+const lastUpdated = '2026-12-28';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Android App Privacy Policy — Color Invert',
+  url: absoluteUrl('/android-privacy/'),
+  dateModified: lastUpdated,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Color Invert',
+    url: SITE_URL,
+  },
+};
+---
+
+<BaseLayout
+  locale="en"
+  route="android-privacy"
+  multilingual={false}
+  title="Android App Privacy Policy — Color Invert"
+  description="Privacy Policy for the Color Invert Android app (com.colorinvert.studio). 100% offline on-device image and color processing with zero data collection."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Privacy', href: '/privacy/' },
+    { label: 'Android App Privacy Policy' },
+  ]}
+  jsonLd={schema}
+>
+  <div class="container">
+    <header class="tool-hero">
+      <h1>Color Invert Android App — Privacy Policy</h1>
+      <p>
+        Effective date: {lastUpdated} · Package ID: <code>com.colorinvert.studio</code> · 100% offline on-device processing.
+      </p>
+    </header>
+  </div>
+
+  <section class="content-section">
+    <div class="container prose">
+      <h2>1. Summary: Zero Data Collection</h2>
+      <p>
+        <strong>Color Invert</strong> for Android (<code>com.colorinvert.studio</code>) is designed as a strictly offline image, film negative, and color utility. We do <strong>not</strong> collect, store, transmit, sell, or share any personal information, photos, camera captures, color palettes, usage analytics, advertising identifiers, or crash telemetry.
+      </p>
+
+      <h2>2. On-Device Image &amp; Color Processing</h2>
+      <p>
+        Every image inversion, C-41 film negative conversion, RGB histogram calculation, palette extraction, WCAG contrast check, color blindness simulation, and afterimage frame runs exclusively inside your device's local RAM and CPU. The app does not require an internet connection and makes zero network requests to external servers.
+      </p>
+
+      <h2>3. Device Permissions &amp; Android System APIs</h2>
+      <p>
+        Color Invert follows Android's least-privilege model and only accesses media that you explicitly choose:
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Android Feature</th>
+              <th>Purpose</th>
+              <th>Data Leaves Device?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Photo Picker (<code>PickVisualMedia</code>)</strong></td>
+              <td>Opens only the single image you explicitly select from your gallery (no broad storage permission requested).</td>
+              <td>No — read in local memory only</td>
+            </tr>
+            <tr>
+              <td><strong>Camera Intent (<code>TakePicturePreview</code>)</strong></td>
+              <td>Invokes your system camera app when you tap the Camera button to capture a photo for local inversion.</td>
+              <td>No — returned directly to local memory</td>
+            </tr>
+            <tr>
+              <td><strong>MediaStore Export (<code>Pictures/ColorInvert</code>)</strong></td>
+              <td>Saves your inverted PNG or split comparison card to your device gallery when you tap Save.</td>
+              <td>No — stored locally on your device</td>
+            </tr>
+            <tr>
+              <td><strong>Android Share Sheet (<code>ACTION_SEND</code> / <code>FileProvider</code>)</strong></td>
+              <td>Allows you to send an image into Color Invert from other apps, or share your exported PNG to an app you choose via temporary app cache.</td>
+              <td>Only to the app you explicitly select in Android's Share dialog</td>
+            </tr>
+            <tr>
+              <td><strong>System Clipboard</strong></td>
+              <td>Copies HEX, RGB, HSL, or OKLCH color codes when you tap a color swatch.</td>
+              <td>No — local device clipboard only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Third-Party SDKs, Ads &amp; Analytics</h2>
+      <p>
+        Color Invert contains <strong>no</strong> third-party advertising networks, no behavioral trackers, no analytics SDKs (such as Firebase Analytics or Google AdMob), and no user account login systems.
+      </p>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because we never collect or transmit your data to any server, we hold zero records about you. Any inverted images you save to <code>Pictures/ColorInvert</code> remain entirely under your control and can be deleted at any time from your Android Gallery or Files app. Temporary share-sheet cache files in app cache are cleared automatically by Android or when you clear app cache / uninstall the app.
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Color Invert does not knowingly collect any personal data from children or adults. Since the app collects zero personal data and operates offline, it is safe for general audiences.
+      </p>
+
+      <h2>7. Policy Updates &amp; Contact</h2>
+      <p>
+        If future versions of Color Invert introduce optional online features that change how data is handled, this page will be updated before those features are released. For privacy questions regarding the Android app or website, contact us at{' '}
+        <a href="mailto:privacy@colorinvert.online">privacy@colorinvert.online</a>.
+      </p>
+      <p>
+        Looking for our website privacy documentation? Read the{' '}
+        <a href="/privacy/">Color Invert Web Privacy Policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <RelatedTools locale="en" />
+</BaseLayout>

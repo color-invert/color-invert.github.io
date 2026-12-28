@@ -1,0 +1,486 @@
+---
+import { getTranslations, type LocaleCode } from '../i18n';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const u = getTranslations(locale).ui;
+
+const L: Record<
+  LocaleCode,
+  {
+    startBtn: string;
+    stopBtn: string;
+    durationLabel: string;
+    chromaBoost: string;
+    revealMode: string;
+    revealGray: string;
+    revealWhite: string;
+    instructionIdle: string;
+    instructionStare: string;
+    instructionReveal: string;
+    downloadPoster: string;
+  }
+> = {
+  en: {
+    startBtn: 'Start 15s illusion test',
+    stopBtn: 'Reset illusion',
+    durationLabel: 'Fixation duration',
+    chromaBoost: 'Opponent chroma boost',
+    revealMode: 'Reveal target',
+    revealGray: 'Grayscale photo (Spanish Castle effect)',
+    revealWhite: 'Pure white flash (pure retinal afterimage)',
+    instructionIdle: 'Press Start, focus continuously on the center dot without moving your eyes, and watch the B&W photo bloom into vivid color.',
+    instructionStare: 'Keep staring steadily at the center dot…',
+    instructionReveal: 'Keep looking at the dot! This image is 100% black & white — your eyes are painting the color.',
+    downloadPoster: 'Download illusion card (PNG)',
+  },
+  ru: {
+    startBtn: 'Запустить 15-сек иллюзию',
+    stopBtn: 'Сбросить',
+    durationLabel: 'Длительность фиксации',
+    chromaBoost: 'Усиление контраста цвета',
+    revealMode: 'Режим проявления',
+    revealGray: 'Чёрно-белое фото (эффект Испанского замка)',
+    revealWhite: 'Чистый белый экран (чистый послеобраз)',
+    instructionIdle: 'Нажми «Запустить», смотри не отрываясь в центральную точку — и чёрно-белое фото оживёт в полном цвете прямо у тебя на глазах.',
+    instructionStare: 'Не отводи взгляд от центральной точки…',
+    instructionReveal: 'Продолжай смотреть в точку! Сейчас картинка на 100% чёрно-белая — цвет рисует твоя сетчатка.',
+    downloadPoster: 'Скачать карточку иллюзии (PNG)',
+  },
+  es: {
+    startBtn: 'Iniciar ilusión (15 s)',
+    stopBtn: 'Reiniciar',
+    durationLabel: 'Duración de fijación',
+    chromaBoost: 'Refuerzo cromático',
+    revealMode: 'Modo de revelación',
+    revealGray: 'Foto en escala de grises (Castillo Español)',
+    revealWhite: 'Pantalla blanca (posimagen pura)',
+    instructionIdle: 'Pulsa Iniciar, fija la vista en el punto central sin mover los ojos y verás la foto en blanco y negro cobrar color real.',
+    instructionStare: 'Mantén la mirada fija en el punto central…',
+    instructionReveal: '¡Sigue mirando el punto! Esta imagen es 100 % blanco y negro: tu retina está pintando el color.',
+    downloadPoster: 'Descargar tarjeta de ilusión (PNG)',
+  },
+  fr: {
+    startBtn: 'Lancer l’illusion (15 s)',
+    stopBtn: 'Réinitialiser',
+    durationLabel: 'Durée de fixation',
+    chromaBoost: 'Amplification chroma',
+    revealMode: 'Mode de révélation',
+    revealGray: 'Photo noir et blanc (Château espagnol)',
+    revealWhite: 'Écran blanc pur',
+    instructionIdle: 'Cliquez sur Lancer, fixez le point central sans bouger les yeux et observez la photo N&B apparaître en couleurs.',
+    instructionStare: 'Continuez à fixer le point central…',
+    instructionReveal: 'Fixez encore le point ! L’image affichée est 100 % noir et blanc — votre rétine crée les couleurs.',
+    downloadPoster: 'Télécharger la carte (PNG)',
+  },
+  de: {
+    startBtn: '15s-Illusion starten',
+    stopBtn: 'Zurücksetzen',
+    durationLabel: 'Fixierungsdauer',
+    chromaBoost: 'Farbverstärkung',
+    revealMode: 'Auflösungsmodus',
+    revealGray: 'Schwarz-Weiß-Foto (Spanische-Burg-Effekt)',
+    revealWhite: 'Reinweiße Fläche',
+    instructionIdle: 'Klicke auf Start, fixiere den Mittelpunkt ohne Augenbewegung und sieh das Schwarz-Weiß-Foto farbig erscheinen.',
+    instructionStare: 'Blick fest auf dem Mittelpunkt halten…',
+    instructionReveal: 'Weiter auf den Punkt schauen! Dieses Bild ist 100 % Schwarz-Weiß — deine Netzhaut erzeugt die Farben.',
+    downloadPoster: 'Illusionskarte laden (PNG)',
+  },
+  pt: {
+    startBtn: 'Iniciar ilusão (15 s)',
+    stopBtn: 'Reiniciar',
+    durationLabel: 'Tempo de fixação',
+    chromaBoost: 'Reforço cromático',
+    revealMode: 'Modo de revelação',
+    revealGray: 'Foto P&B (Efeito Castelo Espanhol)',
+    revealWhite: 'Tela branca pura',
+    instructionIdle: 'Clique em Iniciar, fixe o olhar no ponto central sem mover os olhos e veja a foto P&B ganhar cores vivas.',
+    instructionStare: 'Continue fixando o ponto central…',
+    instructionReveal: 'Continue olhando o ponto! Esta imagem é 100% preto e branco — sua retina está criando as cores.',
+    downloadPoster: 'Baixar cartão da ilusão (PNG)',
+  },
+  ja: {
+    startBtn: '15秒錯視テストを開始',
+    stopBtn: 'リセット',
+    durationLabel: '注視時間',
+    chromaBoost: '補色彩度ブースト',
+    revealMode: '切り替え画面',
+    revealGray: '白黒写真（スパニッシュキャッスル錯視）',
+    revealWhite: '真っ白な画面（純粋残像）',
+    instructionIdle: '開始を押して中央の点をじっと見つめると、切り替わった白黒写真が鮮やかなカラーに見えます。',
+    instructionStare: '中央の点から目を離さないでください…',
+    instructionReveal: 'そのまま点を見つめて！今表示されているのは100%白黒画像です。網膜が色を描いています。',
+    downloadPoster: '錯視カードを保存 (PNG)',
+  },
+  ko: {
+    startBtn: '15초 착시 테스트 시작',
+    stopBtn: '초기화',
+    durationLabel: '응시 시간',
+    chromaBoost: '보색 채도 부스트',
+    revealMode: '전환 화면',
+    revealGray: '흑백 사진 (스페인 성 착시)',
+    revealWhite: '순백 화면 (순수 잔상)',
+    instructionIdle: '시작을 누르고 중앙 점을 움직이지 않고 응시하면 흑백 사진이 생생한 컬러로 보입니다.',
+    instructionStare: '중앙 점에 시선을 고정하세요…',
+    instructionReveal: '계속 점을 보세요! 지금 화면은 100% 흑백이지만 눈의 망막이 색을 칠하고 있습니다.',
+    downloadPoster: '착시 카드 저장 (PNG)',
+  },
+  zh: {
+    startBtn: '开始 15 秒视觉错觉测试',
+    stopBtn: '重置',
+    durationLabel: '注视时长',
+    chromaBoost: '补色饱和度增强',
+    revealMode: '切换画面',
+    revealGray: '黑白照片（西班牙城堡错觉）',
+    revealWhite: '纯白屏幕（纯视网膜后像）',
+    instructionIdle: '点击开始后死死盯住中心圆点不动，倒计时结束切换为黑白照时，你的大脑会让它呈现出鲜艳色彩。',
+    instructionStare: '请紧盯中心圆点不要眨眼或移动视线…',
+    instructionReveal: '继续盯住圆点！现在这张图是 100% 黑白的——颜色来自你视网膜的互补后像。',
+    downloadPoster: '下载错觉对比卡片 (PNG)',
+  },
+  it: {
+    startBtn: 'Avvia illusione (15 s)',
+    stopBtn: 'Ripristina',
+    durationLabel: 'Durata fissazione',
+    chromaBoost: 'Spinta cromatica',
+    revealMode: 'Schermata finale',
+    revealGray: 'Foto B/N (effetto Castello Spagnolo)',
+    revealWhite: 'Schermo bianco puro',
+    instructionIdle: 'Premi Avvia, fissa il punto centrale senza muovere gli occhi e vedrai la foto in bianco e nero accendersi di colore.',
+    instructionStare: 'Continua a fissare il punto centrale…',
+    instructionReveal: 'Continua a guardare il punto! L’immagine è al 100% bianco e nero: è la tua retina a dipingere i colori.',
+    downloadPoster: 'Scarica scheda illusione (PNG)',
+  },
+};
+
+const a = L[locale] ?? L.en;
+---
+
+<section
+  class="workbench"
+  data-afterimage-workbench
+  data-idle-msg={a.instructionIdle}
+  data-stare-msg={a.instructionStare}
+  data-reveal-msg={a.instructionReveal}
+>
+  <div class="stage-panel">
+    <div class="stage-toolbar">
+      <div class="meta-stats">
+        <span data-ai-status style="color:var(--ink-primary); font-weight:600;">Ready</span>
+      </div>
+      <div class="sample-bar">
+        <button type="button" class="chip-btn" data-ai-sample="photo" aria-pressed="true">{u.samplePhoto}</button>
+        <button type="button" class="chip-btn" data-ai-sample="cvd" aria-pressed="false">Spectrum</button>
+        <button type="button" class="chip-btn" data-ai-sample="ui" aria-pressed="false">{u.sampleUi}</button>
+      </div>
+    </div>
+
+    <div class="stage-viewport" data-ai-dropzone style="flex-direction:column; gap:12px; min-height:420px;">
+      <div class="compare-frame" style="cursor:default; position:relative;">
+        <canvas width="960" height="600" data-ai-canvas></canvas>
+        <div
+          data-ai-dot
+          style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:#14171F; border:2.5px solid #FFFFFF; box-shadow:0 0 0 2px rgba(0,0,0,0.6); pointer-events:none;"
+        ></div>
+        <div
+          data-ai-countdown
+          hidden
+          style="position:absolute; top:14px; right:14px; padding:6px 12px; border-radius:999px; background:rgba(20,23,31,0.86); color:#FFFFFF; font-family:var(--font-mono); font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums;"
+        >15</div>
+      </div>
+
+      <p
+        data-ai-caption
+        style="margin:0; font-size:0.9rem; color:var(--ink-primary); background:var(--bg-surface); border:1px solid var(--border-subtle); padding:8px 14px; border-radius:var(--radius-sm); text-align:center; max-width:62ch;"
+      >
+        {a.instructionIdle}
+      </p>
+    </div>
+  </div>
+
+  <aside class="inspector-panel">
+    <label class="upload-zone" data-ai-upload>
+      <input type="file" accept="image/*" class="sr-only" data-ai-file />
+      <span class="upload-zone-title">{u.uploadTitle}</span>
+      <span class="upload-zone-hint">{u.uploadHint}</span>
+    </label>
+
+    <div class="control-group">
+      <label class="control-header" for="ai-duration">
+        <span>{a.durationLabel}</span>
+        <span class="control-val" data-ai-dur-val>15s</span>
+      </label>
+      <input id="ai-duration" type="range" min="8" max="25" value="15" data-ai-duration />
+    </div>
+
+    <div class="control-group">
+      <label class="control-header" for="ai-boost">
+        <span>{a.chromaBoost}</span>
+        <span class="control-val" data-ai-boost-val>160%</span>
+      </label>
+      <input id="ai-boost" type="range" min="100" max="240" value="160" data-ai-boost />
+    </div>
+
+    <div class="control-group">
+      <label class="control-header" for="ai-reveal"><span>{a.revealMode}</span></label>
+      <select id="ai-reveal" class="select-input" data-ai-reveal>
+        <option value="grayscale">{a.revealGray}</option>
+        <option value="white">{a.revealWhite}</option>
+      </select>
+    </div>
+
+    <div class="action-stack">
+      <button type="button" class="btn btn-primary" data-ai-start>{a.startBtn}</button>
+      <button type="button" class="btn btn-secondary" data-ai-stop>{a.stopBtn}</button>
+      <button type="button" class="btn btn-secondary" data-ai-download>{a.downloadPoster}</button>
+    </div>
+  </aside>
+</section>
+
+<script>
+  import { clamp } from '../lib/color-math';
+  import { loadSampleCanvas, type SampleKind } from '../lib/samples';
+
+  document.querySelectorAll<HTMLElement>('[data-afterimage-workbench]').forEach((root) => {
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-ai-canvas]')!;
+    const countdownEl = root.querySelector<HTMLElement>('[data-ai-countdown]')!;
+    const captionEl = root.querySelector<HTMLElement>('[data-ai-caption]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-ai-status]')!;
+    const durInput = root.querySelector<HTMLInputElement>('[data-ai-duration]')!;
+    const durVal = root.querySelector<HTMLElement>('[data-ai-dur-val]')!;
+    const boostInput = root.querySelector<HTMLInputElement>('[data-ai-boost]')!;
+    const boostVal = root.querySelector<HTMLElement>('[data-ai-boost-val]')!;
+    const revealSelect = root.querySelector<HTMLSelectElement>('[data-ai-reveal]')!;
+    const startBtn = root.querySelector<HTMLButtonElement>('[data-ai-start]')!;
+    const stopBtn = root.querySelector<HTMLButtonElement>('[data-ai-stop]')!;
+    const dlBtn = root.querySelector<HTMLButtonElement>('[data-ai-download]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-ai-file]')!;
+    const dropzones = root.querySelectorAll<HTMLElement>('[data-ai-dropzone], [data-ai-upload]');
+
+    const idleMsg = root.dataset.idleMsg || '';
+    const stareMsg = root.dataset.stareMsg || '';
+    const revealMsg = root.dataset.revealMsg || '';
+
+    let sourceData: ImageData | null = null;
+    let negativeData: ImageData | null = null;
+    let grayData: ImageData | null = null;
+    let timerId: number | null = null;
+
+    function buildFrames() {
+      if (!sourceData) return;
+      const w = sourceData.width;
+      const h = sourceData.height;
+      const s = sourceData.data;
+      const satBoost = Number(boostInput.value) / 100;
+
+      negativeData = new ImageData(w, h);
+      grayData = new ImageData(w, h);
+      const nd = negativeData.data;
+      const gd = grayData.data;
+
+      for (let i = 0; i < s.length; i += 4) {
+        const r = s[i];
+        const g = s[i + 1];
+        const b = s[i + 2];
+        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+        // Pure grayscale reveal frame (100% monochrome!)
+        const gl = Math.round(luma);
+        gd[i] = gl;
+        gd[i + 1] = gl;
+        gd[i + 2] = gl;
+        gd[i + 3] = 255;
+
+        // Spanish Castle chromatic opponent negative: invert hue chroma strongly while keeping luminance neutral-high
+        const invR = 255 - r;
+        const invG = 255 - g;
+        const invB = 255 - b;
+        const invLuma = 0.2126 * invR + 0.7152 * invG + 0.0722 * invB;
+        nd[i] = clamp(Math.round(invLuma + (invR - invLuma) * satBoost), 0, 255);
+        nd[i + 1] = clamp(Math.round(invLuma + (invG - invLuma) * satBoost), 0, 255);
+        nd[i + 2] = clamp(Math.round(invLuma + (invB - invLuma) * satBoost), 0, 255);
+        nd[i + 3] = 255;
+      }
+    }
+
+    function drawFrame(kind: 'negative' | 'gray' | 'white') {
+      if (!negativeData || !grayData) return;
+      canvas.width = negativeData.width;
+      canvas.height = negativeData.height;
+      const ctx = canvas.getContext('2d')!;
+      if (kind === 'negative') {
+        ctx.putImageData(negativeData, 0, 0);
+      } else if (kind === 'gray') {
+        ctx.putImageData(grayData, 0, 0);
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+      countdownEl.hidden = true;
+      statusEl.textContent = 'Ready';
+      captionEl.textContent = idleMsg;
+      drawFrame('negative');
+    }
+
+    function loadCanvas(src: HTMLCanvasElement) {
+      const ctx = src.getContext('2d', { willReadFrequently: true })!;
+      sourceData = ctx.getImageData(0, 0, src.width, src.height);
+      buildFrames();
+      stopTimer();
+    }
+
+    function loadFile(file: File) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const maxW = 960;
+        const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+        c.width = Math.round((img.naturalWidth || img.width) * scale);
+        c.height = Math.round((img.naturalHeight || img.height) * scale);
+        c.getContext('2d')?.drawImage(img, 0, 0, c.width, c.height);
+        loadCanvas(c);
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    }
+
+    durInput.addEventListener('input', () => {
+      durVal.textContent = `${durInput.value}s`;
+    });
+
+    boostInput.addEventListener('input', () => {
+      boostVal.textContent = `${boostInput.value}%`;
+      buildFrames();
+      if (timerId === null) drawFrame('negative');
+    });
+
+    startBtn.addEventListener('click', () => {
+      stopTimer();
+      let left = Number(durInput.value);
+      countdownEl.hidden = false;
+      countdownEl.textContent = String(left);
+      statusEl.textContent = `Fixation: ${left}s`;
+      captionEl.textContent = stareMsg;
+      drawFrame('negative');
+
+      timerId = window.setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          countdownEl.textContent = String(left);
+          statusEl.textContent = `Fixation: ${left}s`;
+        } else {
+          window.clearInterval(timerId!);
+          timerId = null;
+          countdownEl.hidden = true;
+          const mode = revealSelect.value === 'white' ? 'white' : 'gray';
+          drawFrame(mode);
+          statusEl.textContent = mode === 'white' ? 'Afterimage Active (White)' : 'Afterimage Active (100% Grayscale!)';
+          captionEl.textContent = revealMsg;
+        }
+      }, 1000);
+    });
+
+    stopBtn.addEventListener('click', stopTimer);
+
+    function loadSample(kind: SampleKind) {
+      loadSampleCanvas(kind).then(loadCanvas);
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-ai-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kind = btn.dataset.aiSample as SampleKind;
+        root.querySelectorAll<HTMLButtonElement>('[data-ai-sample]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        loadSample(kind);
+      });
+    });
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (f) loadFile(f);
+    });
+    dropzones.forEach((z) => {
+      z.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        z.classList.add('drag-over');
+      });
+      z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+      z.addEventListener('drop', (e) => {
+        e.preventDefault();
+        z.classList.remove('drag-over');
+        const f = e.dataTransfer?.files?.[0];
+        if (f && f.type.startsWith('image/')) loadFile(f);
+      });
+    });
+
+    // Export shareable 2-panel side-by-side optical illusion card
+    dlBtn.addEventListener('click', () => {
+      if (!negativeData || !grayData) return;
+      const w = negativeData.width;
+      const h = negativeData.height;
+      const pad = 28;
+      const header = 54;
+      const card = document.createElement('canvas');
+      card.width = w * 2 + pad * 3;
+      card.height = h + header + pad * 2;
+      const ctx = card.getContext('2d')!;
+
+      ctx.fillStyle = '#14171F';
+      ctx.fillRect(0, 0, card.width, card.height);
+
+      ctx.fillStyle = '#F8F9FA';
+      ctx.font = '700 22px system-ui, sans-serif';
+      ctx.fillText('1. Stare at the left dot for 15 seconds   →   2. Shift gaze to the right dot (100% B&W turns vivid color)', pad, 38);
+
+      const negC = document.createElement('canvas');
+      negC.width = w;
+      negC.height = h;
+      negC.getContext('2d')!.putImageData(negativeData, 0, 0);
+
+      const grayC = document.createElement('canvas');
+      grayC.width = w;
+      grayC.height = h;
+      grayC.getContext('2d')!.putImageData(grayData, 0, 0);
+
+      ctx.drawImage(negC, pad, header + pad);
+      ctx.drawImage(grayC, w + pad * 2, header + pad);
+
+      // Draw fixation dots on both panels
+      for (const cx of [pad + w / 2, w + pad * 2 + w / 2]) {
+        const cy = header + pad + h / 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#14171F';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+      }
+
+      card.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'afterimage-optical-illusion.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 'image/png');
+    });
+
+    loadSample('photo');
+  });
+</script>

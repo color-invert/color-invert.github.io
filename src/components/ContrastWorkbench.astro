@@ -1,0 +1,197 @@
+---
+import { getTranslations, type LocaleCode } from '../i18n';
+
+interface Props {
+  locale: LocaleCode;
+}
+
+const { locale } = Astro.props;
+const u = getTranslations(locale).ui;
+---
+
+<section
+  class="color-workspace"
+  data-contrast-workbench
+  data-pass-label={u.passLabel}
+  data-fail-label={u.failLabel}
+>
+  <div class="contrast-grid">
+    <div class="inspector-panel">
+      <div class="action-row">
+        <div class="control-group">
+          <label class="control-header" for="ci-fg-text"><span>{u.fgLabel}</span></label>
+          <div style="display:flex; gap:8px;">
+            <input type="color" class="color-picker-native" value="#1E40FF" data-fg-picker aria-label={u.fgLabel} />
+            <input id="ci-fg-text" type="text" class="text-input" value="#1E40FF" data-fg-text />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-header" for="ci-bg-text"><span>{u.bgLabel}</span></label>
+          <div style="display:flex; gap:8px;">
+            <input type="color" class="color-picker-native" value="#FFFFFF" data-bg-picker aria-label={u.bgLabel} />
+            <input id="ci-bg-text" type="text" class="text-input" value="#FFFFFF" data-bg-text />
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-secondary" data-swap-btn>{u.swapBtn}</button>
+        <button type="button" class="btn btn-secondary" data-invert-pair-btn>{u.invertPairBtn}</button>
+      </div>
+
+      <div style="padding-top:8px; border-top:1px solid var(--border-subtle);">
+        <div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:6px;">{u.contrastRatioLabel}</div>
+        <div class="ratio-display" data-ratio-value>7.26 : 1</div>
+      </div>
+
+      <div class="wcag-badges">
+        <div class="wcag-badge pass" data-badge="aa-normal"><span>{u.aaNormal}</span><strong data-status>{u.passLabel}</strong></div>
+        <div class="wcag-badge pass" data-badge="aa-large"><span>{u.aaLarge}</span><strong data-status>{u.passLabel}</strong></div>
+        <div class="wcag-badge pass" data-badge="aaa-normal"><span>{u.aaaNormal}</span><strong data-status>{u.passLabel}</strong></div>
+        <div class="wcag-badge pass" data-badge="aaa-large"><span>{u.aaaLarge}</span><strong data-status>{u.passLabel}</strong></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" data-fix-aa>{u.autoFixAA}</button>
+        <button type="button" class="btn btn-secondary" data-fix-aaa>{u.autoFixAAA}</button>
+      </div>
+    </div>
+
+    <div class="specimen-box" data-specimen style="background:#FFFFFF; color:#1E40FF;">
+      <h2 style="margin:0; font-size:1.7rem; line-height:1.2; color:inherit;">{u.specimenHeading}</h2>
+      <p style="margin:0; font-size:1rem; line-height:1.6; color:inherit;">{u.specimenBody}</p>
+      <p style="margin:0; font-size:0.85rem; line-height:1.5; color:inherit; opacity:0.9;">
+        14px / 0.875rem — Aa Bb Cc 0123456789
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+        <span
+          data-specimen-btn
+          style="display:inline-flex; padding:10px 18px; border-radius:6px; font-weight:600; font-size:0.9rem; background:#1E40FF; color:#FFFFFF;"
+        >
+          {u.specimenButton}
+        </span>
+        <span
+          data-specimen-outline
+          style="display:inline-flex; padding:10px 18px; border-radius:6px; font-weight:600; font-size:0.9rem; border:2px solid #1E40FF; color:inherit;"
+        >
+          {u.specimenButton}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    contrastRatio,
+    findAccessibleColor,
+    invertRgbMath,
+    parseColor,
+    rgbToHex,
+    type RGB,
+  } from '../lib/color-math';
+
+  document.querySelectorAll<HTMLElement>('[data-contrast-workbench]').forEach((root) => {
+    const fgPicker = root.querySelector<HTMLInputElement>('[data-fg-picker]')!;
+    const fgText = root.querySelector<HTMLInputElement>('[data-fg-text]')!;
+    const bgPicker = root.querySelector<HTMLInputElement>('[data-bg-picker]')!;
+    const bgText = root.querySelector<HTMLInputElement>('[data-bg-text]')!;
+    const swapBtn = root.querySelector<HTMLButtonElement>('[data-swap-btn]')!;
+    const invertPairBtn = root.querySelector<HTMLButtonElement>('[data-invert-pair-btn]')!;
+    const fixAA = root.querySelector<HTMLButtonElement>('[data-fix-aa]')!;
+    const fixAAA = root.querySelector<HTMLButtonElement>('[data-fix-aaa]')!;
+    const ratioEl = root.querySelector<HTMLElement>('[data-ratio-value]')!;
+    const specimen = root.querySelector<HTMLElement>('[data-specimen]')!;
+    const specBtn = root.querySelector<HTMLElement>('[data-specimen-btn]')!;
+    const specOutline = root.querySelector<HTMLElement>('[data-specimen-outline]')!;
+    const passLabel = root.dataset.passLabel || 'Pass';
+    const failLabel = root.dataset.failLabel || 'Fail';
+
+    let fg: RGB = { r: 30, g: 64, b: 255 };
+    let bg: RGB = { r: 255, g: 255, b: 255 };
+
+    function setBadge(id: string, ok: boolean) {
+      const el = root.querySelector<HTMLElement>(`[data-badge="${id}"]`);
+      if (!el) return;
+      el.classList.toggle('pass', ok);
+      el.classList.toggle('fail', !ok);
+      const status = el.querySelector<HTMLElement>('[data-status]');
+      if (status) status.textContent = ok ? passLabel : failLabel;
+    }
+
+    function update(syncText = true) {
+      const fgHex = rgbToHex(fg);
+      const bgHex = rgbToHex(bg);
+      fgPicker.value = fgHex;
+      bgPicker.value = bgHex;
+      if (syncText) {
+        fgText.value = fgHex;
+        bgText.value = bgHex;
+      }
+
+      const ratio = contrastRatio(fg, bg);
+      ratioEl.textContent = `${ratio.toFixed(2)} : 1`;
+
+      setBadge('aa-normal', ratio >= 4.5);
+      setBadge('aa-large', ratio >= 3.0);
+      setBadge('aaa-normal', ratio >= 7.0);
+      setBadge('aaa-large', ratio >= 4.5);
+
+      specimen.style.background = bgHex;
+      specimen.style.color = fgHex;
+      specBtn.style.background = fgHex;
+      specBtn.style.color = bgHex;
+      specOutline.style.borderColor = fgHex;
+    }
+
+    fgPicker.addEventListener('input', () => {
+      const p = parseColor(fgPicker.value);
+      if (p) {
+        fg = p;
+        update(true);
+      }
+    });
+    bgPicker.addEventListener('input', () => {
+      const p = parseColor(bgPicker.value);
+      if (p) {
+        bg = p;
+        update(true);
+      }
+    });
+    fgText.addEventListener('input', () => {
+      const p = parseColor(fgText.value);
+      if (p) {
+        fg = p;
+        update(false);
+      }
+    });
+    bgText.addEventListener('input', () => {
+      const p = parseColor(bgText.value);
+      if (p) {
+        bg = p;
+        update(false);
+      }
+    });
+
+    swapBtn.addEventListener('click', () => {
+      [fg, bg] = [bg, fg];
+      update(true);
+    });
+    invertPairBtn.addEventListener('click', () => {
+      fg = invertRgbMath(fg);
+      bg = invertRgbMath(bg);
+      update(true);
+    });
+    fixAA.addEventListener('click', () => {
+      fg = findAccessibleColor(fg, bg, 4.5);
+      update(true);
+    });
+    fixAAA.addEventListener('click', () => {
+      fg = findAccessibleColor(fg, bg, 7.0);
+      update(true);
+    });
+
+    update(true);
+  });
+</script>

@@ -1,0 +1,88 @@
+---
+import { LOCALES, localizedPath, type LocaleCode } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+import { EXTRA_TOOLS } from '../i18n/extra-tools';
+import { FORMAT_PAGES } from '../data/format-pages';
+import { GUIDES } from '../data/guides';
+
+interface Props {
+  locale: LocaleCode;
+  route: string;
+  multilingual: boolean;
+}
+
+const { locale, route, multilingual } = Astro.props;
+const t = getTranslations(locale);
+const extra = EXTRA_TOOLS[locale] ?? EXTRA_TOOLS.en;
+const year = new Date().getFullYear();
+const enSuffix = locale === 'en' ? '' : ' (EN)';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand-link" href={localizedPath(locale, '')}>
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--ink-primary)" />
+            <circle cx="32" cy="32" r="20" stroke="var(--bg-surface)" stroke-width="3.5" />
+            <path d="M32 12 A20 20 0 0 1 32 52 Z" fill="var(--bg-surface)" />
+            <path d="M32 20 A12 12 0 0 0 32 44 Z" fill="var(--accent-primary)" />
+            <path d="M32 20 A12 12 0 0 1 32 44 Z" fill="var(--accent-inverse)" />
+          </svg>
+          <span>{t.siteName}</span>
+        </a>
+        <p>{t.footer.privacyNote}</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">{t.footer.toolsHeading}</p>
+        <ul>
+          <li><a href={localizedPath(locale, '')}>{t.nav.imageInvert}</a></li>
+          <li><a href={localizedPath(locale, 'svg-inverter')}>{extra.navSvg}</a></li>
+          <li><a href={localizedPath(locale, 'batch-invert')}>{t.nav.batchInvert}</a></li>
+          <li><a href={localizedPath(locale, 'film-negative-converter')}>{t.nav.filmNegative}</a></li>
+          <li><a href={localizedPath(locale, 'color-code-inverter')}>{t.nav.colorCode}</a></li>
+          <li><a href={localizedPath(locale, 'contrast-checker')}>{t.nav.contrast}</a></li>
+          <li><a href={localizedPath(locale, 'color-blind-simulator')}>{t.nav.cvd}</a></li>
+          <li><a href={localizedPath(locale, 'afterimage-illusion')}>{extra.navAfterimage}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">{t.footer.formatsHeading}{enSuffix}</p>
+        <ul>
+          {FORMAT_PAGES.map((fp) => (
+            <li><a href={`/${fp.slug}/`} hreflang="en">{fp.navLabel}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">{t.footer.resourcesHeading}</p>
+        <ul>
+          <li><a href="/guides/" hreflang="en">{t.nav.guides}{enSuffix}</a></li>
+          {GUIDES.map((g) => (
+            <li><a href={`/guides/${g.slug}/`} hreflang="en">{g.h1}</a></li>
+          ))}
+          <li><a href={localizedPath(locale, 'privacy')}>{t.nav.privacy}</a></li>
+          <li><a href="/android-privacy/" hreflang="en">Android Privacy{enSuffix}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {t.footer.copyright}</span>
+      <nav class="footer-langs" aria-label={t.nav.languageLabel}>
+        {LOCALES.map((loc) => (
+          <a
+            href={multilingual ? localizedPath(loc.code, route) : localizedPath(loc.code, '')}
+            hreflang={loc.code}
+          >
+            {loc.nativeName}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

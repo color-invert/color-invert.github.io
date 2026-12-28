@@ -1,0 +1,11 @@
+---
+import ToolPageShell from '../components/ToolPageShell.astro';
+import AfterimageWorkbench from '../components/AfterimageWorkbench.astro';
+import { EXTRA_TOOLS } from '../i18n/extra-tools';
+
+const locale = 'en';
+---
+
+<ToolPageShell locale={locale} route="afterimage-illusion" copy={EXTRA_TOOLS[locale].afterimage}>
+  <AfterimageWorkbench locale={locale} />
+</ToolPageShell>

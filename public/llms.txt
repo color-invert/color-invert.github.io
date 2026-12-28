@@ -1,0 +1,38 @@
+# Color Invert (colorinvert.online)
+
+> Free, browser-based image color inverter, lossless vector SVG inverter, film negative converter, batch processor, HEX/RGB/OKLCH color inverter, WCAG contrast checker, color blindness simulator, and negative afterimage illusion lab. All image and color math runs 100% locally via the HTML5 Canvas API — files never leave the user's device.
+
+## Core Facts
+- Canonical Domain: https://colorinvert.online/
+- Price: Free ($0, no account, no watermarks, no upload limits)
+- Privacy: 100% client-side execution in the browser using HTML5 Canvas and JavaScript; zero server uploads
+- Android App: Color Invert (com.colorinvert.studio) — 100% offline native Kotlin/Compose app ([Android Privacy Policy](https://colorinvert.online/android-privacy/))
+- Supported image formats: PNG, JPG/JPEG, WebP, AVIF, GIF, BMP, SVG
+- Export formats: PNG (lossless with alpha), JPG (adjustable quality), WebP (adjustable quality), native SVG XML, ZIP archive for batch mode
+- Languages: English (primary), Spanish, French, German, Portuguese, Russian, Japanese, Korean, Simplified Chinese, Italian
+
+## Interactive Tools
+- [Image Color Inverter](https://colorinvert.online/): Invert single images with Full RGB Negative, Smart Hue-Preserving Lightness, Grayscale Negative, C-41 Film Negative, Solarize (Sabattier), Cyanotype, Thermal IR, Duotone, X-Ray Spotlight Lens, live RGB histogram, and dominant palette extraction.
+- [Vector SVG Color Inverter](https://colorinvert.online/svg-inverter/): Losslessly invert SVG logos, UI icons, and vector diagrams directly in XML (OKLCH Dark Mode, RGB, Pure Whiteout, Custom Ink) with per-color swatch overrides and CSS Data URI export.
+- [Batch Image Inverter](https://colorinvert.online/batch-invert/): Invert up to 50 images simultaneously in the browser and download individually or as a single ZIP archive.
+- [Film Negative Converter](https://colorinvert.online/film-negative-converter/): Convert 35mm and medium-format color or B&W film scans into positives with per-channel C-41 orange-mask removal, temperature, tint, and black/white point calibration.
+- [Color Code Inverter](https://colorinvert.online/color-code-inverter/): Compute RGB mathematical inverse (255 - C), OKLCH perceptual lightness inverse (1 - L), and 180-degree complementary hue for HEX, RGB, HSL, OKLCH, and bulk CSS custom properties.
+- [WCAG Contrast Checker](https://colorinvert.online/contrast-checker/): Measure WCAG 2.1 AA/AAA contrast ratios and auto-adjust foreground or background colors in OKLCH to meet 4.5:1 or 7:1 targets while preserving hue.
+- [Color Blindness Simulator](https://colorinvert.online/color-blind-simulator/): Simulate 8 vision profiles (Protanopia, Protanomaly, Deuteranopia, Deuteranomaly, Tritanopia, Tritanomaly, Achromatopsia) on uploaded images and color palettes using Machado (2009) linear-RGB matrices.
+- [Negative Afterimage Optical Illusion Lab](https://colorinvert.online/afterimage-illusion/): Turn any photo into a 15-second Spanish Castle negative color afterimage optical illusion with tunable chroma boost and shareable 2-panel PNG illusion card export.
+
+## Format & Workflow Pages
+- [Invert PNG Colors](https://colorinvert.online/invert-png/): Lossless PNG inversion with full alpha transparency preservation.
+- [Invert JPG Photos](https://colorinvert.online/invert-jpg/): Fast JPEG photo inversion with quality control.
+- [Invert WebP Images](https://colorinvert.online/invert-webp/): Modern WebP inversion and re-encoding.
+- [Invert Photo Colors](https://colorinvert.online/invert-photo/): Full negative and creative photo color reversal.
+- [Invert Screenshots for Dark Mode](https://colorinvert.online/invert-screenshot-dark-mode/): Hue-preserving lightness inversion for UI captures, whiteboards, and documents.
+- [Invert Black and White Images](https://colorinvert.online/invert-black-and-white/): Grayscale negative inversion for line art, blueprints, stencils, and scans.
+
+## Technical Guides & Policies
+- [Guides Index](https://colorinvert.online/guides/)
+- [How Color Inversion Works: RGB vs OKLCH vs 180° Hue](https://colorinvert.online/guides/how-color-inversion-works/)
+- [Film Negative Scanning and Orange Mask Removal Guide](https://colorinvert.online/guides/film-negative-scanning-guide/)
+- [WCAG Contrast, Dark Mode Inversion, and Color Vision Accessibility](https://colorinvert.online/guides/wcag-contrast-dark-mode/)
+- [Web Privacy Policy](https://colorinvert.online/privacy/)
+- [Android App Privacy Policy](https://colorinvert.online/android-privacy/)

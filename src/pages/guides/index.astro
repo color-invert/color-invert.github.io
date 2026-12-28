@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+import { GUIDES } from '../../data/guides';
+import { FORMAT_PAGES } from '../../data/format-pages';
+import { absoluteUrl } from '../../i18n/locales';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Color Inversion, Film Negative & Accessibility Guides',
+  url: absoluteUrl('/guides/'),
+  description: 'Technical guides explaining RGB vs OKLCH color inversion math, C-41 orange mask removal for scanned film negatives, and WCAG 2.1 contrast & color blindness testing.',
+};
+---
+
+<BaseLayout
+  locale="en"
+  route="guides"
+  multilingual={false}
+  title="Color Inversion, Film & WCAG Guides — Color Invert"
+  description="Clear technical guides on RGB vs OKLCH color inversion formulas, C-41 film negative scanning, dark mode contrast ratios, and color vision deficiency testing."
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Guides' },
+  ]}
+  jsonLd={schema}
+>
+  <div class="container">
+    <header class="tool-hero">
+      <h1>Color inversion & optical accessibility guides</h1>
+      <p>Reference formulas, darkroom workflows, and WCAG 2.1 luminance tables behind every tool on Color Invert.</p>
+    </header>
+  </div>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>Technical articles</h2>
+      <div class="related-grid">
+        {GUIDES.map((g) => (
+          <a class="related-link" href={`/guides/${g.slug}/`}>
+            <span class="related-link-title">{g.h1}</span>
+            <span class="related-link-desc">{g.summary}</span>
+            <span style="display:block; margin-top:10px; font-size:0.78rem; color:var(--ink-muted); font-family:var(--font-mono);">
+              {g.readingTime} · Updated {g.dateModified}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <h2>Format-specific inversion guides</h2>
+      <div class="related-grid">
+        {FORMAT_PAGES.map((fp) => (
+          <a class="related-link" href={`/${fp.slug}/`}>
+            <span class="related-link-title">{fp.navLabel}</span>
+            <span class="related-link-desc">{fp.subtitle}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <RelatedTools locale="en" />
+</BaseLayout>
