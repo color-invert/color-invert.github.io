@@ -31,7 +31,7 @@ const L: Record<
 > = {
   en: {
     uploadTitle: 'Drop an .svg file or click to browse',
-    uploadHint: '100% lossless vector XML inversion — zero rasterization',
+    uploadHint: '100% lossless vector XML inversion, zero rasterization',
     bgLabel: 'Backdrop:',
     modeOklch: 'OKLCH Dark Mode',
     modeRgb: 'RGB Vector Flip',
@@ -253,7 +253,7 @@ const s = L[locale] ?? L.en;
     <div style="padding:14px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface);">
       <label class="control-header" for="svg-raw-input" style="margin-bottom:6px;">
         <span>{s.pasteCode}</span>
-        <span class="control-val" data-svg-stats>—</span>
+        <span class="control-val" data-svg-stats>-</span>
       </label>
       <textarea id="svg-raw-input" class="code-textarea" data-svg-input spellcheck="false"></textarea>
     </div>

@@ -25,7 +25,7 @@ export const it: TranslationDict = {
   },
   ui: {
     uploadTitle: 'Trascina un’immagine, clicca o incolla (Ctrl+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — elaborazione locale',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG. Elaborazione locale.',
     samplesLabel: 'Prova un esempio:',
     samplePhoto: 'Paesaggio',
     sampleUi: 'UI Dark Mode',
@@ -102,7 +102,7 @@ export const it: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: 'Inverti Colori Immagine Online — Gratis e 100% Privato',
+      metaTitle: 'Inverti Colori Immagine Online | Gratis e 100% Privato',
       metaDescription: 'Inverti i colori di immagini PNG, JPG e WebP, converti negativi fotografici o trasforma screenshot in dark mode direttamente nel browser senza upload.',
       h1: 'Inverti i colori di un’immagine online',
       subtitle: 'Inverti foto, screenshot, PNG trasparenti e negativi su pellicola nel browser con HTML5 Canvas. Zero upload, zero filigrane.',
@@ -157,7 +157,7 @@ export const it: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: 'Inverti Immagini in Blocco Online — Fino a 50 File in ZIP',
+      metaTitle: 'Inverti Immagini in Blocco Online | Fino a 50 File in ZIP',
       metaDescription: 'Inverti fino a 50 immagini PNG, JPG o WebP contemporaneamente nel browser e scaricale tutte in un unico archivio ZIP.',
       h1: 'Inversione immagini in blocco',
       subtitle: 'Elabora fino a 50 foto, icone o scansioni contemporaneamente nel browser e scarica tutto in un solo file ZIP.',
@@ -204,7 +204,7 @@ export const it: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: 'Convertitore di Negativi su Pellicola in Positivo — C-41',
+      metaTitle: 'Convertitore di Negativi su Pellicola in Positivo | C-41',
       metaDescription: 'Converti scansioni di negativi 35mm e medio formato C-41 o bianco e nero in positivi naturali rimuovendo la maschera arancione.',
       h1: 'Convertitore di negativi su pellicola',
       subtitle: 'Trasforma scansioni di pellicole 35mm e medio formato in positivi bilanciati con rimozione automatica della maschera arancione C-41.',
@@ -251,7 +251,7 @@ export const it: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: 'Invertitore Codici Colore — HEX, RGB, HSL e OKLCH',
+      metaTitle: 'Invertitore Codici Colore | HEX, RGB, HSL e OKLCH',
       metaDescription: 'Inverti subito codici HEX, RGB, HSL o OKLCH: inverso RGB (255 - C), luminosità OKLCH per dark mode e complementare a 180°.',
       h1: 'Invertitore di codici colore',
       subtitle: 'Inserisci un colore HEX, RGB, HSL o OKLCH per ottenere inverso RGB, inverso di luminosità OKLCH e complementare a 180°.',
@@ -345,7 +345,7 @@ export const it: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: 'Simulatore di Daltonismo Online — 8 Profili Visivi',
+      metaTitle: 'Simulatore di Daltonismo Online | 8 Profili Visivi',
       metaDescription: 'Simula 8 tipi di daltonismo (Protanopia, Deuteranopia, Tritanopia, Acromatopsia) sulle tue immagini e UI direttamente nel browser.',
       h1: 'Simulatore di daltonismo',
       subtitle: 'Visualizza foto, grafici e interfacce attraverso 8 profili scientifici di daltonismo con matrici lineari di Machado.',
@@ -392,7 +392,7 @@ export const it: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: 'Privacy ed Elaborazione Locale — Color Invert',
+      metaTitle: 'Privacy ed Elaborazione Locale | Color Invert',
       metaDescription: 'Color Invert elabora immagini e colori al 100% localmente nel browser via HTML5 Canvas. Nessun upload e nessun tracciamento.',
       h1: 'Privacy ed elaborazione locale',
       subtitle: 'Ogni calcolo avviene nella scheda del tuo browser. I file non lasciano mai il dispositivo.',

@@ -25,7 +25,7 @@ export const pt: TranslationDict = {
   },
   ui: {
     uploadTitle: 'Arraste uma imagem, clique ou cole (Ctrl+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — processamento local',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG. Processamento local.',
     samplesLabel: 'Testar exemplo:',
     samplePhoto: 'Paisagem',
     sampleUi: 'UI Modo Escuro',
@@ -102,7 +102,7 @@ export const pt: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: 'Inverter Cores de Imagem Online — Grátis e 100% Privado',
+      metaTitle: 'Inverter Cores de Imagem Online | Grátis e 100% Privado',
       metaDescription: 'Inverta cores de imagens PNG, JPG e WebP, converta negativos de filme ou transforme capturas em modo escuro no navegador sem enviar arquivos.',
       h1: 'Inverter cores de imagem online',
       subtitle: 'Inverta fotos, capturas de tela, PNGs transparentes e negativos diretamente no navegador com HTML5 Canvas. Sem upload e sem marca d’água.',
@@ -157,7 +157,7 @@ export const pt: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: 'Inverter Imagens em Lote Online — Até 50 Fotos em ZIP',
+      metaTitle: 'Inverter Imagens em Lote Online | Até 50 Fotos em ZIP',
       metaDescription: 'Inverta as cores de até 50 imagens PNG, JPG ou WebP ao mesmo tempo no navegador e baixe tudo em um único arquivo ZIP.',
       h1: 'Inversor de imagens em lote',
       subtitle: 'Processe até 50 fotos, ícones ou documentos simultaneamente no navegador e baixe tudo em um único ZIP.',
@@ -204,7 +204,7 @@ export const pt: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: 'Conversor de Negativo de Filme para Positivo — Filme C-41',
+      metaTitle: 'Conversor de Negativo de Filme para Positivo | Filme C-41',
       metaDescription: 'Converta scans de negativos 35mm coloridos e P&B em positivos naturais com remoção automática da máscara laranja C-41.',
       h1: 'Conversor de negativo de filme',
       subtitle: 'Transforme negativos 35mm e médio formato em positivos equilibrados removendo automaticamente a máscara laranja C-41.',
@@ -251,7 +251,7 @@ export const pt: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: 'Inversor de Código de Cor — HEX, RGB, HSL e OKLCH',
+      metaTitle: 'Inversor de Código de Cor | HEX, RGB, HSL e OKLCH',
       metaDescription: 'Inverta códigos HEX, RGB, HSL ou OKLCH na hora. Veja o inverso RGB (255 - C), luminosidade OKLCH para modo escuro e cor complementar 180°.',
       h1: 'Inversor de códigos de cor',
       subtitle: 'Digite qualquer valor HEX, RGB, HSL ou OKLCH para obter o inverso RGB, o inverso de luminosidade OKLCH e a cor complementar a 180°.',
@@ -345,7 +345,7 @@ export const pt: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: 'Simulador de Daltonismo Online — 8 Perfis de Visão',
+      metaTitle: 'Simulador de Daltonismo Online | 8 Perfis de Visão',
       metaDescription: 'Simule 8 tipos de daltonismo (Protanopia, Deuteranopia, Tritanopia, Acromatopsia) em imagens e telas de UI diretamente no navegador.',
       h1: 'Simulador de daltonismo',
       subtitle: 'Visualize fotos, gráficos e interfaces em 8 perfis de deficiência visual de cores usando matrizes lineares de Machado.',
@@ -392,7 +392,7 @@ export const pt: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: 'Privacidade e Processamento Local — Color Invert',
+      metaTitle: 'Privacidade e Processamento Local | Color Invert',
       metaDescription: 'O Color Invert processa imagens e cores 100% localmente no navegador via HTML5 Canvas. Sem uploads e sem rastreadores.',
       h1: 'Privacidade e processamento local',
       subtitle: 'Todos os cálculos acontecem na aba do seu navegador. Seus arquivos nunca saem do seu dispositivo.',

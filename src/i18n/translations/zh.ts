@@ -25,7 +25,7 @@ export const zh: TranslationDict = {
   },
   ui: {
     uploadTitle: '拖放图片、点击选择或直接粘贴 (Ctrl+V)',
-    uploadHint: '支持 PNG、JPG、WebP、AVIF、GIF、BMP、SVG — 本地处理',
+    uploadHint: '支持 PNG、JPG、WebP、AVIF、GIF、BMP、SVG，本地处理。',
     samplesLabel: '试试示例：',
     samplePhoto: '风景照片',
     sampleUi: 'UI 暗黑模式',
@@ -102,7 +102,7 @@ export const zh: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: '在线图片颜色反转工具 — 免费、无上传、本地处理',
+      metaTitle: '在线图片颜色反转工具 | 免费、无上传、本地处理',
       metaDescription: '在浏览器内瞬间反转 PNG、JPG、WebP 图片颜色、还原 C-41 胶片负片或将截图转为暗黑模式。100% 本地 HTML5 Canvas 计算，零上传。',
       h1: '在线图片颜色反转',
       subtitle: '基于 HTML5 Canvas 在浏览器本地反转照片、截图、透明 PNG 和胶片负片。无需上传服务器，无水印。',
@@ -133,7 +133,7 @@ export const zh: TranslationDict = {
         },
         {
           title: '独立 R、G、B 通道与透明通道控制',
-          desc: '自由开关单色通道、调节 0%–100% 强度、启用自动对比度并完整保护 PNG 透明背景。',
+          desc: '自由开关单色通道、调节 0%-100% 强度、启用自动对比度并完整保护 PNG 透明背景。',
         },
       ],
       faqTitle: '常见问题',
@@ -157,7 +157,7 @@ export const zh: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: '批量图片反色工具 — 一次处理最多 50 张并打包 ZIP',
+      metaTitle: '批量图片反色工具 | 一次处理最多 50 张并打包 ZIP',
       metaDescription: '在浏览器本地同时反转最多 50 张 PNG、JPG 或 WebP 图片颜色，并一键打包为单个 ZIP 文件下载。',
       h1: '批量图片反色工具',
       subtitle: '在浏览器本地一次性反转最多 50 张照片、图标或扫描件，一键导出为 ZIP 压缩包。',
@@ -204,7 +204,7 @@ export const zh: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: '胶片负片转正片工具 — 自动去除 C-41 橙色色罩',
+      metaTitle: '胶片负片转正片工具 | 自动去除 C-41 橙色色罩',
       metaDescription: '在浏览器中将 35mm 及中画幅彩色 C-41 与黑白胶片底片扫描件还原为自然正片，支持自动去除橙色片基与色温微调。',
       h1: '胶片负片转正片工具',
       subtitle: '通过逐通道直方图归一化自动中和 C-41 橙色片基，将胶片底片还原为色彩自然的正片。',
@@ -251,7 +251,7 @@ export const zh: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: '颜色代码反转器 — HEX、RGB、HSL 与 OKLCH 反色计算',
+      metaTitle: '颜色代码反转器 | HEX、RGB、HSL 与 OKLCH 反色计算',
       metaDescription: '瞬间反转任意 HEX、RGB、HSL 或 OKLCH 颜色代码：获取 RGB 反色 (255 - C)、暗黑模式 OKLCH 明度反色与 180° 互补色。',
       h1: '颜色代码反转器',
       subtitle: '输入 HEX、RGB、HSL 或 OKLCH 色值，同时获得 RGB 数学反色、OKLCH 暗黑模式明度反色与 180° 互补色。',
@@ -345,7 +345,7 @@ export const zh: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: '在线色盲与色觉障碍模拟器 — 8 种视觉模式对比',
+      metaTitle: '在线色盲与色觉障碍模拟器 | 8 种视觉模式对比',
       metaDescription: '使用 Machado 线性 RGB 矩阵在浏览器本地模拟红色盲、绿色盲、蓝色盲和全色盲等 8 种色觉模式，校验图表与界面可访问性。',
       h1: '色盲与色觉模拟器',
       subtitle: '基于 Machado 线性 RGB 矩阵，用 8 种科学色觉配置预览照片、数据图表与界面设计。',
@@ -392,7 +392,7 @@ export const zh: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: '隐私保护与本地处理说明 — Color Invert',
+      metaTitle: '隐私保护与本地处理说明 | Color Invert',
       metaDescription: 'Color Invert 依托 HTML5 Canvas 在浏览器本地完成所有图片与颜色计算，零文件上传、零广告追踪。',
       h1: '隐私保护与本地处理',
       subtitle: '所有像素与色彩计算都在您的浏览器标签页内完成，文件绝不离开您的设备。',

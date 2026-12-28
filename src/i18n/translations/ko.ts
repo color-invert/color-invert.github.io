@@ -25,7 +25,7 @@ export const ko: TranslationDict = {
   },
   ui: {
     uploadTitle: '이미지를 드롭, 선택 또는 붙여넣기 (Ctrl+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — 로컬 처리',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG (로컬 처리)',
     samplesLabel: '샘플 테스트:',
     samplePhoto: '풍경 사진',
     sampleUi: 'UI 다크 모드',
@@ -61,7 +61,7 @@ export const ko: TranslationDict = {
     pixelPrompt: '이미지 위로 마우스를 옮겨 원본 및 반전 픽셀 값을 확인하세요',
     batchAddBtn: '이미지 추가 (최대 50장)',
     batchEmpty: '최대 50장의 이미지를 드롭하거나 선택하세요. 모두 로컬에서 한 번에 반전됩니다.',
-    batchLimitNote: 'PNG, JPG, WebP, AVIF, GIF, BMP 지원 — 서버 업로드 없음.',
+    batchLimitNote: 'PNG, JPG, WebP, AVIF, GIF, BMP 지원. 서버 업로드 없음.',
     batchDownloadZip: '전체 ZIP 다운로드',
     batchClear: '목록 비우기',
     batchTogglePreview: '원본 / 반전',
@@ -102,7 +102,7 @@ export const ko: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: '이미지 색상 반전 온라인 — 무료·비공개 브라우저 도구',
+      metaTitle: '이미지 색상 반전 온라인 | 무료·비공개 브라우저 도구',
       metaDescription: 'PNG, JPG, WebP 이미지 색상 반전, 필름 네거티브 변환, 스크린샷 다크 모드 전환을 서버 업로드 없이 브라우저에서 즉시 실행하세요.',
       h1: '이미지 색상 온라인 반전',
       subtitle: '사진, 스크린샷, 투명 PNG, 필름 네거티브를 HTML5 Canvas로 로컬에서 즉시 반전하세요. 업로드 및 워터마크 없음.',
@@ -157,7 +157,7 @@ export const ko: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: '이미지 일괄 색상 반전 — 최대 50장 ZIP 저장',
+      metaTitle: '이미지 일괄 색상 반전 | 최대 50장 ZIP 저장',
       metaDescription: '최대 50장의 PNG, JPG, WebP 이미지를 브라우저에서 한 번에 반전하고 단일 ZIP 파일로 다운로드하세요.',
       h1: '일괄 이미지 색상 반전',
       subtitle: '최대 50장의 사진, 아이콘, 스캔 문서를 한 번에 처리하고 ZIP 아카이브로 즉시 내려받으세요.',
@@ -204,7 +204,7 @@ export const ko: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: '필름 네거티브 변환기 — C-41 오렌지 마스크 자동 제거',
+      metaTitle: '필름 네거티브 변환기 | C-41 오렌지 마스크 자동 제거',
       metaDescription: '35mm 및 중형 컬러(C-41)·흑백 필름 네거티브 스캔을 브라우저에서 자연스러운 포지티브 사진으로 변환하세요.',
       h1: '필름 네거티브 변환기',
       subtitle: '35mm 및 중형 필름 스캔의 C-41 오렌지 마스크를 자동으로 중화해 균형 잡힌 포지티브로 복원합니다.',
@@ -251,7 +251,7 @@ export const ko: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: '색상 코드 반전기 — HEX, RGB, HSL, OKLCH 반전',
+      metaTitle: '색상 코드 반전기 | HEX, RGB, HSL, OKLCH 반전',
       metaDescription: 'HEX, RGB, HSL, OKLCH 색상 코드를 즉시 반전하세요. RGB 수학적 반전(255 - C), 다크 모드용 OKLCH 명도 반전, 180° 보색을 제공합니다.',
       h1: '색상 코드 반전기',
       subtitle: 'HEX, RGB, HSL 또는 OKLCH 값을 입력해 RGB 반전, OKLCH 명도 반전, 180° 보색을 한 번에 계산하고 복사하세요.',
@@ -345,7 +345,7 @@ export const ko: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: '색각 이상 시뮬레이터 — 8가지 색맹·색약 프로필 테스트',
+      metaTitle: '색각 이상 시뮬레이터 | 8가지 색맹·색약 프로필 테스트',
       metaDescription: '적색맹, 녹색맹, 청색맹, 전색맹 등 8가지 색각 이상 프로필을 브라우저에서 이미지와 UI 스크린샷에 즉시 적용해 보세요.',
       h1: '색각 이상 시뮬레이터',
       subtitle: 'Machado 선형 RGB 행렬을 사용해 사진, 차트, UI 화면을 8가지 색각 프로필로 정확하게 미리 봅니다.',
@@ -392,7 +392,7 @@ export const ko: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: '개인정보 보호 및 로컬 처리 — Color Invert',
+      metaTitle: '개인정보 보호 및 로컬 처리 | Color Invert',
       metaDescription: 'Color Invert는 HTML5 Canvas를 통해 모든 이미지와 색상 계산을 브라우저 내에서 100% 로컬 처리합니다. 서버 업로드 및 추적이 없습니다.',
       h1: '개인정보 보호 및 로컬 처리',
       subtitle: '모든 픽셀과 색상 연산은 브라우저 탭 안에서만 실행됩니다. 파일이 기기 밖으로 나가지 않습니다.',

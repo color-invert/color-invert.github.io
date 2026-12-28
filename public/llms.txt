@@ -1,12 +1,12 @@
 # Color Invert (colorinvert.online)
 
-> Free, browser-based image color inverter, lossless vector SVG inverter, film negative converter, batch processor, HEX/RGB/OKLCH color inverter, WCAG contrast checker, color blindness simulator, and negative afterimage illusion lab. All image and color math runs 100% locally via the HTML5 Canvas API — files never leave the user's device.
+> Free browser-based optical studio for inverting images, lossless SVGs, 35mm film negatives, HEX/OKLCH colors, WCAG contrast, color blindness simulation, and negative afterimage illusions. Every pixel runs locally via HTML5 Canvas. Files never leave your device.
 
 ## Core Facts
 - Canonical Domain: https://colorinvert.online/
 - Price: Free ($0, no account, no watermarks, no upload limits)
-- Privacy: 100% client-side execution in the browser using HTML5 Canvas and JavaScript; zero server uploads
-- Android App: Color Invert (com.colorinvert.studio) — 100% offline native Kotlin/Compose app ([Android Privacy Policy](https://colorinvert.online/android-privacy/))
+- Privacy: 100% client-side execution using HTML5 Canvas and JavaScript; zero server uploads
+- Android App: Color Invert (com.colorinvert.studio), 100% offline native Kotlin/Compose app ([Android Privacy Policy](https://colorinvert.online/android-privacy/))
 - Supported image formats: PNG, JPG/JPEG, WebP, AVIF, GIF, BMP, SVG
 - Export formats: PNG (lossless with alpha), JPG (adjustable quality), WebP (adjustable quality), native SVG XML, ZIP archive for batch mode
 - Languages: English (primary), Spanish, French, German, Portuguese, Russian, Japanese, Korean, Simplified Chinese, Italian

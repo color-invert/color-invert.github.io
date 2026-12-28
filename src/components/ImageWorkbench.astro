@@ -70,10 +70,10 @@ const CREATIVE_LABELS: Record<
     threshold: 'Порог соляризации',
     duotoneDark: 'Цвет теней',
     duotoneLight: 'Цвет светов',
-    paletteLabel: 'Палитра кадра (клик — копировать HEX):',
+    paletteLabel: 'Палитра кадра (клик копирует HEX):',
     histogramLabel: 'RGB-гистограмма результата',
     exportSplit: 'Скачать до/после',
-    lensHint: 'Ведите по кадру (клик — зафиксировать линзу)',
+    lensHint: 'Ведите по кадру (клик фиксирует линзу)',
   },
   es: {
     viewCurtain: 'Cortina',
@@ -229,7 +229,7 @@ const c = CREATIVE_LABELS[locale] ?? CREATIVE_LABELS.en;
         <button type="button" class="chip-btn" data-export-split-btn>{c.exportSplit}</button>
         <div class="meta-stats" data-file-meta>
           <span data-meta-dims>960 × 600</span>
-          <span data-meta-time>— ms</span>
+          <span data-meta-time>0 ms</span>
         </div>
       </div>
     </div>
@@ -252,7 +252,7 @@ const c = CREATIVE_LABELS[locale] ?? CREATIVE_LABELS.en;
           aria-valuemax="100"
           aria-valuenow="50"
         >
-          <div class="compare-handle" aria-hidden="true">↔</div>
+          <div class="compare-handle" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4L1.5 8L5 12M11 4L14.5 8L11 12"/></svg></div>
         </div>
         <div class="xray-lens-ring" data-lens-ring hidden style="left:50%; top:50%;">
           <span class="xray-lens-badge" data-lens-badge>{c.lensHint}</span>

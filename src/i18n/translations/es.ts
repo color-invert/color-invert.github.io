@@ -25,7 +25,7 @@ export const es: TranslationDict = {
   },
   ui: {
     uploadTitle: 'Arrastra una imagen, haz clic o pega (Ctrl+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — procesado local',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG. Procesado local.',
     samplesLabel: 'Probar ejemplo:',
     samplePhoto: 'Paisaje',
     sampleUi: 'Modo oscuro UI',
@@ -102,7 +102,7 @@ export const es: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: 'Invertir Colores de Imagen Online — Gratis y Privado',
+      metaTitle: 'Invertir Colores de Imagen Online | Gratis y Privado',
       metaDescription: 'Invierte los colores de imágenes PNG, JPG y WebP, convierte negativos de película o pasa capturas a modo oscuro al instante en tu navegador sin subir archivos.',
       h1: 'Invertir colores de una imagen online',
       subtitle: 'Invierte fotos, capturas, archivos PNG y negativos fotográficos directamente en tu navegador con HTML5 Canvas. Sin subidas ni marcas de agua.',
@@ -157,7 +157,7 @@ export const es: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: 'Invertir Imágenes por Lotes Online — Hasta 50 Fotos Gratis',
+      metaTitle: 'Invertir Imágenes por Lotes Online | Hasta 50 Fotos Gratis',
       metaDescription: 'Invierte colores de hasta 50 imágenes PNG, JPG o WebP a la vez en tu navegador y descárgalas todas juntas en un archivo ZIP sin subir nada.',
       h1: 'Inversor de colores por lotes',
       subtitle: 'Procesa hasta 50 fotos, iconos o documentos simultáneamente en local y descarga todo en un solo archivo ZIP.',
@@ -204,7 +204,7 @@ export const es: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: 'Convertidor de Negativos a Positivo — Película C-41',
+      metaTitle: 'Convertidor de Negativos a Positivo | Película C-41',
       metaDescription: 'Convierte escaneos de negativos de película de 35mm y formato medio en positivos reales con eliminación automática de la máscara naranja C-41.',
       h1: 'Convertidor de negativos de película',
       subtitle: 'Transforma escaneos de negativos a color C-41 y blanco y negro en positivos equilibrados eliminando la máscara naranja automáticamente.',
@@ -251,7 +251,7 @@ export const es: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: 'Invertir Código de Color — Inversor HEX, RGB, HSL y OKLCH',
+      metaTitle: 'Invertir Código de Color | Inversor HEX, RGB, HSL y OKLCH',
       metaDescription: 'Invierte cualquier código HEX, RGB, HSL u OKLCH al instante. Obtén el inverso RGB (255 - C), el inverso de luminosidad OKLCH y el complementario a 180°.',
       h1: 'Inversor de códigos de color',
       subtitle: 'Introduce un color HEX, RGB, HSL u OKLCH para calcular su inverso RGB, su inversión de luminosidad OKLCH para modo oscuro y su complementario a 180°.',
@@ -345,7 +345,7 @@ export const es: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: 'Simulador de Daltonismo Online — 8 Perfiles Visuales',
+      metaTitle: 'Simulador de Daltonismo Online | 8 Perfiles Visuales',
       metaDescription: 'Simula 8 perfiles de daltonismo y deficiencia visual cromática sobre tus imágenes, gráficos y capturas UI directamente en el navegador.',
       h1: 'Simulador de daltonismo',
       subtitle: 'Previsualiza imágenes, gráficos e interfaces en 8 perfiles de visión del color mediante matrices científicas lineales de Machado.',
@@ -392,7 +392,7 @@ export const es: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: 'Privacidad y Procesamiento Local — Color Invert',
+      metaTitle: 'Privacidad y Procesamiento Local | Color Invert',
       metaDescription: 'Color Invert procesa todas las imágenes y colores localmente en tu navegador usando HTML5 Canvas. Cero subidas y cero rastreo.',
       h1: 'Privacidad y procesamiento local',
       subtitle: 'Cada cálculo de píxeles y color ocurre dentro de tu navegador. Ningún archivo sale de tu dispositivo.',

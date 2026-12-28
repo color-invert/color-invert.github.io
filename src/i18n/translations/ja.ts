@@ -25,7 +25,7 @@ export const ja: TranslationDict = {
   },
   ui: {
     uploadTitle: '画像をドロップ、選択、または貼り付け (Ctrl+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — ローカル処理',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG（ローカル処理）',
     samplesLabel: 'サンプルで試す:',
     samplePhoto: '風景写真',
     sampleUi: 'UIダークモード',
@@ -102,7 +102,7 @@ export const ja: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: '画像の色反転ツール（無料・ブラウザ完結）— Color Invert',
+      metaTitle: '画像の色反転ツール（無料・ブラウザ完結） |  Color Invert',
       metaDescription: 'PNG・JPG・WebP画像の色反転、フィルムネガのポジ変換、スクリーンショットのダークモード化をブラウザ内で安全に実行。サーバー送信ゼロ。',
       h1: '画像の色をオンラインで反転',
       subtitle: '写真・スクリーンショット・透過PNG・フィルムネガを HTML5 Canvas でローカル処理。アップロード不要・透かしなし。',
@@ -157,7 +157,7 @@ export const ja: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: '画像の一括色反転（最大50枚・ZIP保存対応）— Color Invert',
+      metaTitle: '画像の一括色反転（最大50枚・ZIP保存対応） |  Color Invert',
       metaDescription: '最大50枚のPNG・JPG・WebP画像をブラウザ内で一括反転し、1つのZIPファイルでまとめてダウンロード。完全ローカル処理。',
       h1: '画像の一括色反転',
       subtitle: '最大50枚の写真・アイコン・資料を同時に反転し、1つのZIPアーカイブにまとめて保存できます。',
@@ -204,7 +204,7 @@ export const ja: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: 'フィルムネガ・ポジ変換ツール — C-41オレンジベース自動除去',
+      metaTitle: 'フィルムネガ・ポジ変換ツール | C-41オレンジベース自動除去',
       metaDescription: '35mmや中判カラーネガ(C-41)・白黒ネガのスキャン画像をブラウザで自然なポジ画像に変換。オレンジマスクを自動補正します。',
       h1: 'フィルムネガ変換ツール',
       subtitle: '35mmや中判フィルムのスキャン画像からC-41オレンジベースを自動除去し、自然なポジ写真へ変換します。',
@@ -251,7 +251,7 @@ export const ja: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: 'カラーコード反転ツール — HEX・RGB・HSL・OKLCH対応',
+      metaTitle: 'カラーコード反転ツール | HEX・RGB・HSL・OKLCH対応',
       metaDescription: 'HEX・RGB・HSL・OKLCHコードを入力してRGB反転 (255 - C)、ダークモード向けOKLCH明度反転、180°補色を即座に計算。',
       h1: 'カラーコード反転ツール',
       subtitle: 'HEX・RGB・HSL・OKLCHを入力するだけでRGB反転、OKLCH明度反転、180°補色を同時に算出します。',
@@ -345,7 +345,7 @@ export const ja: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: '色覚多様性・色盲シミュレーター — 8種類の色覚を検証',
+      metaTitle: '色覚多様性・色盲シミュレーター | 8種類の色覚を検証',
       metaDescription: 'P型・D型・T型・全色盲など8種類の色覚プロファイルをブラウザ内で画像やUIスクリーンショットにリアルタイム適用します。',
       h1: '色覚シミュレーター',
       subtitle: 'Machado線形RGB行列を用いて、写真・グラフ・UIデザインを8種類の色覚プロファイルで検証できます。',
@@ -392,7 +392,7 @@ export const ja: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: 'プライバシーとローカル処理 — Color Invert',
+      metaTitle: 'プライバシーとローカル処理 | Color Invert',
       metaDescription: 'Color InvertはHTML5 Canvasによりすべての画像とカラー計算をブラウザ内で完結させます。サーバー送信や追跡クッキーはありません。',
       h1: 'プライバシーとローカル処理',
       subtitle: 'すべての処理はお使いのブラウザタブ内で完結し、ファイルが外部へ送信されることはありません。',

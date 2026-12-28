@@ -68,7 +68,7 @@ const u = getTranslations(locale).ui;
           </div>
           {['hex', 'rgb', 'hsl', 'oklch'].map((fmt) => (
             <div class="copy-row">
-              <span data-fmt={fmt}>—</span>
+              <span data-fmt={fmt}>-</span>
               <button type="button" class="copy-mini-btn" data-copy-fmt={fmt}>{u.copyBtn}</button>
             </div>
           ))}

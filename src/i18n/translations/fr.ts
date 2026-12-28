@@ -25,7 +25,7 @@ export const fr: TranslationDict = {
   },
   ui: {
     uploadTitle: 'Déposez une image, cliquez ou collez (Ctrl+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — traitement local',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG. Traitement local.',
     samplesLabel: 'Tester un exemple :',
     samplePhoto: 'Paysage',
     sampleUi: 'UI Mode Sombre',
@@ -102,7 +102,7 @@ export const fr: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: 'Inverser les Couleurs d’une Image — Gratuit et Privé',
+      metaTitle: 'Inverser les Couleurs d’une Image | Gratuit et Privé',
       metaDescription: 'Inversez les couleurs PNG, JPG et WebP, convertissez vos négatifs argentiques ou passez vos captures en mode sombre localement dans le navigateur.',
       h1: 'Inverser les couleurs d’une image en ligne',
       subtitle: 'Inversez photos, captures d’écran, PNG transparents et négatifs directement dans votre navigateur grâce à HTML5 Canvas. Zéro envoi serveur.',
@@ -157,7 +157,7 @@ export const fr: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: 'Inverser des Images par Lot — Jusqu’à 50 Fichiers en ZIP',
+      metaTitle: 'Inverser des Images par Lot | Jusqu’à 50 Fichiers en ZIP',
       metaDescription: 'Inversez les couleurs de jusqu’à 50 images PNG, JPG ou WebP en une fois localement et téléchargez l’ensemble dans une archive ZIP.',
       h1: 'Inversion d’images par lot',
       subtitle: 'Traitez jusqu’à 50 photos, icônes ou scans simultanément dans votre navigateur et téléchargez tout en un seul fichier ZIP.',
@@ -204,7 +204,7 @@ export const fr: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: 'Convertisseur de Négatif Argentique en Positif — Film C-41',
+      metaTitle: 'Convertisseur de Négatif Argentique en Positif | Film C-41',
       metaDescription: 'Convertissez vos scans de négatifs 35mm couleur C-41 et noir et blanc en positifs naturels avec suppression automatique du masque orange.',
       h1: 'Convertisseur de négatif argentique',
       subtitle: 'Transformez vos scans de films 35mm et moyen format en positifs équilibrés avec suppression automatique du masque orange C-41.',
@@ -251,7 +251,7 @@ export const fr: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: 'Inverseur de Code Couleur — HEX, RGB, HSL et OKLCH',
+      metaTitle: 'Inverseur de Code Couleur | HEX, RGB, HSL et OKLCH',
       metaDescription: 'Inversez instantanément un code HEX, RGB, HSL ou OKLCH : inverse RVB (255 - C), clarté inversée OKLCH pour mode sombre et complémentaire 180°.',
       h1: 'Inverseur de codes couleur',
       subtitle: 'Entrez un code HEX, RGB, HSL ou OKLCH pour obtenir son inverse RVB, son équivalent mode sombre OKLCH et sa teinte complémentaire à 180°.',
@@ -345,7 +345,7 @@ export const fr: TranslationDict = {
       ],
     },
     cvd: {
-      metaTitle: 'Simulateur de Daltonisme en Ligne — 8 Profils Visuels',
+      metaTitle: 'Simulateur de Daltonisme en Ligne | 8 Profils Visuels',
       metaDescription: 'Simulez 8 profils de daltonisme (Protanopie, Deutéranopie, Tritanopie, Achromatopsie) sur vos images et maquettes directement dans le navigateur.',
       h1: 'Simulateur de daltonisme',
       subtitle: 'Testez photos, graphiques et interfaces selon 8 profils de déficience visuelle chromatique calculés par matrices linéaires de Machado.',
@@ -392,7 +392,7 @@ export const fr: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: 'Confidentialité et Traitement Local — Color Invert',
+      metaTitle: 'Confidentialité et Traitement Local | Color Invert',
       metaDescription: 'Color Invert traite toutes vos images et couleurs localement dans votre navigateur via HTML5 Canvas. Zéro transfert, zéro traceur.',
       h1: 'Confidentialité et traitement local',
       subtitle: 'Chaque calcul s’effectue dans votre onglet. Vos fichiers ne quittent jamais votre appareil.',

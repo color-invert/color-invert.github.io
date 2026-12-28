@@ -25,7 +25,7 @@ export const de: TranslationDict = {
   },
   ui: {
     uploadTitle: 'Bild ablegen, auswählen oder einfügen (Strg+V)',
-    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG — lokale Verarbeitung',
+    uploadHint: 'PNG, JPG, WebP, AVIF, GIF, BMP, SVG. Lokale Verarbeitung.',
     samplesLabel: 'Beispiel testen:',
     samplePhoto: 'Landschaft',
     sampleUi: 'UI Dark Mode',
@@ -102,7 +102,7 @@ export const de: TranslationDict = {
   },
   pages: {
     home: {
-      metaTitle: 'Bildfarben online invertieren — Kostenlos & 100 % Lokal',
+      metaTitle: 'Bildfarben online invertieren | Kostenlos & 100 % Lokal',
       metaDescription: 'Invertieren Sie Farben von PNG-, JPG- und WebP-Bildern, wandeln Sie Filmnegative um oder erstellen Sie Dark-Mode-Screenshots direkt im Browser ohne Upload.',
       h1: 'Bildfarben online invertieren',
       subtitle: 'Invertieren Sie Fotos, Screenshots, transparente PNGs und Filmnegative direkt im Browser per HTML5 Canvas. Ohne Upload, ohne Wasserzeichen.',
@@ -157,7 +157,7 @@ export const de: TranslationDict = {
       ],
     },
     batch: {
-      metaTitle: 'Stapel-Farbinverter — Bis zu 50 Bilder als ZIP',
+      metaTitle: 'Stapel-Farbinverter | Bis zu 50 Bilder als ZIP',
       metaDescription: 'Invertieren Sie bis zu 50 PNG-, JPG- oder WebP-Bilder gleichzeitig im Browser und laden Sie alles als ein ZIP-Archiv herunter.',
       h1: 'Stapel-Bildinverter',
       subtitle: 'Invertieren Sie bis zu 50 Fotos, Icons oder Scans gleichzeitig lokal im Browser und laden Sie alles als eine ZIP-Datei.',
@@ -204,8 +204,8 @@ export const de: TranslationDict = {
       ],
     },
     film: {
-      metaTitle: 'Filmnegativ-Konverter — C-41 Orangemaske entfernen',
-      metaDescription: 'Wandeln Sie gescannte 35mm- und Mittelformat-Negative im Browser in natürliche Positive um – mit automatischer C-41 Orangemasken-Korrektur.',
+      metaTitle: 'Filmnegativ-Konverter | C-41 Orangemaske entfernen',
+      metaDescription: 'Wandeln Sie gescannte 35mm- und Mittelformat-Negative im Browser in natürliche Positive um, mit automatischer C-41 Orangemasken-Korrektur.',
       h1: 'Filmnegativ-Konverter',
       subtitle: 'Verwandeln Sie 35mm- und Mittelformat-Scans mit automatischer C-41 Orangemasken-Neutralisierung in ausgewogene Positive.',
       howToTitle: 'Filmnegative digital umwandeln',
@@ -251,7 +251,7 @@ export const de: TranslationDict = {
       ],
     },
     colorCode: {
-      metaTitle: 'Farbcode-Inverter — HEX, RGB, HSL & OKLCH invertieren',
+      metaTitle: 'Farbcode-Inverter | HEX, RGB, HSL & OKLCH invertieren',
       metaDescription: 'Invertieren Sie HEX-, RGB-, HSL- und OKLCH-Farbcodes sofort: RGB-Invers (255 - C), OKLCH-Helligkeitsinvers für Dark Mode und 180°-Komplementärfarbe.',
       h1: 'Farbcode-Inverter',
       subtitle: 'Geben Sie beliebige HEX-, RGB-, HSL- oder OKLCH-Werte ein für RGB-Invers, OKLCH-Dark-Mode-Invers und 180°-Komplementärfarbe.',
@@ -298,7 +298,7 @@ export const de: TranslationDict = {
       ],
     },
     contrast: {
-      metaTitle: 'WCAG Kontrastprüfer & Auto-Korrektur — AA / AAA Check',
+      metaTitle: 'WCAG Kontrastprüfer & Auto-Korrektur | AA / AAA Check',
       metaDescription: 'Prüfen Sie WCAG 2.1 AA- und AAA-Kontrastverhältnisse live und korrigieren Sie Textfarben automatisch im OKLCH-Raum auf 4.5:1 oder 7:1.',
       h1: 'WCAG Kontrastprüfer',
       subtitle: 'Messen Sie Kontrastverhältnisse nach WCAG 2.1 (AA/AAA) und passen Sie Farben per Klick im OKLCH-Raum farbtontreu an.',
@@ -340,12 +340,12 @@ export const de: TranslationDict = {
         },
         {
           q: 'Behält ein invertiertes Farbpaar denselben Kontrast?',
-          a: 'Wegen der nichtlinearen sRGB-Gamma-Kurve kann der Kontrast leicht abweichen – prüfen Sie invertierte Paare stets gegen.',
+          a: 'Wegen der nichtlinearen sRGB-Gamma-Kurve kann der Kontrast leicht abweichen, prüfen Sie invertierte Paare stets gegen.',
         },
       ],
     },
     cvd: {
-      metaTitle: 'Farbenblindheit-Simulator — 8 Sehprofile testen',
+      metaTitle: 'Farbenblindheit-Simulator | 8 Sehprofile testen',
       metaDescription: 'Simulieren Sie 8 Arten von Farbsehschwäche direkt im Browser auf Ihren Bildern, Diagrammen und UI-Screenshots.',
       h1: 'Farbenblindheit-Simulator',
       subtitle: 'Prüfen Sie Fotos, Diagramme und Benutzeroberflächen in 8 wissenschaftlich kalibrierten Farbsehprofilen mit linearen Machado-Matrizen.',
@@ -392,7 +392,7 @@ export const de: TranslationDict = {
       ],
     },
     privacy: {
-      metaTitle: 'Datenschutz & Lokale Verarbeitung — Color Invert',
+      metaTitle: 'Datenschutz & Lokale Verarbeitung | Color Invert',
       metaDescription: 'Color Invert verarbeitet alle Bilder und Farben zu 100 % lokal im Browser mittels HTML5 Canvas. Keine Uploads, kein Tracking.',
       h1: 'Datenschutz und lokale Verarbeitung',
       subtitle: 'Jede Bild- und Farbberechnung findet direkt in Ihrem Browser statt. Keine Datei verlässt Ihr Gerät.',

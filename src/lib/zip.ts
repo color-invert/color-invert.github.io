@@ -1,5 +1,5 @@
 /**
- * Zero-dependency browser ZIP builder (Store mode, method 0 — ideal for already-compressed PNG/JPG/WebP).
+ * Zero-dependency browser ZIP builder (Store mode, method 0; ideal for already-compressed PNG/JPG/WebP).
  */
 
 const CRC_TABLE = new Uint32Array(256);
