@@ -217,6 +217,53 @@ a:hover {
   border-color: var(--border-strong);
 }
 
+.github-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.github-star-btn:hover {
+  background: var(--bg-well);
+  border-color: var(--border-strong);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.github-star-btn .gh-star {
+  color: #e5a00d;
+  transition: transform 160ms ease;
+}
+
+.github-star-btn:hover .gh-star {
+  transform: scale(1.16);
+}
+
+.footer-github-btn {
+  margin-top: 14px;
+}
+
+@media (max-width: 520px) {
+  .header-actions .gh-star-text {
+    display: none;
+  }
+  .header-actions .github-star-btn {
+    padding: 0 9px;
+  }
+}
+
 .lang-picker {
   position: relative;
 }
